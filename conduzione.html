@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La conduzione nei metalli</title>
+<style>
+:root{--bg0:#141412;--bg:#1d1d1a;--hd:linear-gradient(180deg,#22221e,#1a1a17);--side:#191917;--card:#242420;--bd:#31312b;--bd2:#43423a;--tx:#f1efe6;--mu:#a5a291;--ac:#d6f06a;--actx:#1c2108;--val:#e9cf78;--btn:#2c2c27;--strong:#fffdf5;--cy:#8fd6c4;--pk:#f2917c;--yl:#e9cf78;--gr:#c9ec62;--tagc:#d6f06a}
+body.light{--bg0:#ebe8df;--bg:#f6f4ee;--hd:linear-gradient(180deg,#f4f2ec,#ebe8df);--side:#efede5;--card:#fbfaf6;--bd:#dedbd0;--bd2:#cbc7b8;--tx:#23231d;--mu:#6c695b;--ac:#c8e65a;--actx:#1c2108;--val:#8a6a12;--btn:#f1efe7;--strong:#15150f;--cy:#2f8f7a;--pk:#c4553f;--yl:#9a7410;--gr:#5f8a12;--tagc:#5f7d0e}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg0);color:var(--tx);font:14px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;justify-content:space-between;padding:9px 16px;border-bottom:1px solid var(--bd);background:var(--hd)}
+h1{margin:0;font-size:19px;letter-spacing:.2px}
+.tag{font-size:10.5px;text-transform:uppercase;letter-spacing:1.6px;color:var(--ac);display:block}
+.hb{display:flex;gap:8px}
+.hb button,.hb a{width:38px;height:34px;display:grid;place-items:center;text-decoration:none;border-radius:9px;border:1px solid var(--bd2);background:var(--card);color:var(--tx);font:600 13px system-ui;cursor:pointer}
+.hb button:hover,.hb a:hover{border-color:var(--ac)}
+main{flex:1;display:flex;min-height:0}
+.stage{flex:1;position:relative;min-width:0;background:var(--bg)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+.stage.two{display:flex}.pane{flex:1;position:relative;min-width:0;min-height:0}.pane+.pane{border-left:1px solid var(--bd)}
+.cap{position:absolute;left:10px;top:8px;font-size:10.5px;text-transform:uppercase;letter-spacing:1.4px;color:var(--mu);pointer-events:none;z-index:2}
+aside{width:312px;overflow:auto;padding:12px;border-left:1px solid var(--bd);background:var(--side);display:flex;flex-direction:column;gap:10px}
+aside>div:not(.grp){display:flex;flex-direction:column;gap:10px}
+.grp{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px}
+.grp h3{margin:0 0 8px;font-size:10.5px;text-transform:uppercase;letter-spacing:1.3px;color:var(--mu);font-weight:600}
+.sl{display:block;margin:7px 0}.sl .ln{display:flex;justify-content:space-between;font-size:13px;gap:8px}
+.sl output{color:var(--val);font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--ac);margin:4px 0 0}
+.ck{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px;cursor:pointer}.ck input{accent-color:var(--ac);width:16px;height:16px;margin:0}
+.seg{display:flex;background:var(--bg);border-radius:9px;padding:3px;gap:3px;margin:4px 0}
+.seg button{flex:1;border:0;background:transparent;color:var(--mu);padding:6px 4px;border-radius:7px;font:inherit;font-size:13px;cursor:pointer}
+.seg button.on{background:var(--ac);color:var(--actx);font-weight:600}
+.btn{border:1px solid var(--bd2);background:var(--btn);color:var(--tx);border-radius:9px;padding:7px 10px;font:inherit;font-size:13px;cursor:pointer;flex:1;white-space:nowrap}
+.btn:hover{border-color:var(--ac)}.btn.pri{background:var(--ac);color:var(--actx);border-color:var(--ac);font-weight:600}
+select{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--bd2);border-radius:8px;padding:7px;font:inherit;font-size:13px;margin:3px 0}
+.lb{font-size:12px;color:var(--mu);margin-top:6px;display:block}
+.ro{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:4px 0;border-bottom:1px dashed var(--bd)}.ro:last-child{border-bottom:0}
+.ro b{font-variant-numeric:tabular-nums;color:var(--strong);white-space:nowrap}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}
+.gc{width:100%;height:210px;display:block}
+.tb{width:100%;border-collapse:collapse;font-size:13px}.tb th{font-weight:500;color:var(--mu);font-size:11px;text-align:right;padding:2px 3px}
+.tb td{text-align:right;padding:4px 3px;font-variant-numeric:tabular-nums;border-top:1px dashed var(--bd)}.tb td:first-child{text-align:left;font-weight:700}
+.hint{font-size:12px;color:var(--mu);margin:4px 0 0}
+.c-cy{color:var(--cy)!important}.c-pk{color:var(--pk)!important}.c-yl{color:var(--yl)!important}.c-gr{color:var(--gr)!important}
+.hidden{display:none!important}
+#q{position:fixed;inset:0;background:rgba(4,7,16,.6);display:flex;align-items:center;justify-content:center;z-index:9;padding:20px}
+#q .box{background:var(--card);border:1px solid var(--bd2);border-radius:16px;max-width:520px;padding:20px 24px;box-shadow:0 20px 60px #0006}
+#q h2{margin:0 0 10px;font-size:16px;color:var(--val)}#q li{margin:9px 0;font-size:14.5px}#q ul{padding-left:20px;margin:0}
+/* --- mobile --- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.stage canvas{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#q .box{max-height:86vh;overflow:auto}
+@media(pointer:coarse){input[type=range]{height:30px}.ck{margin:9px 0}.ck input{width:20px;height:20px}.seg button{padding:9px 4px}.btn{padding:10px}select{padding:10px 8px}.hb button,.hb a{width:40px;height:38px}}
+@media(max-width:820px){body{overflow:auto;height:auto}main{flex-direction:column}.stage{flex:none;height:60vh;height:60svh;min-height:300px}.stage.tall{height:84vh;height:84svh;min-height:460px}.stage.two{height:92vh;height:92svh;min-height:560px;flex-direction:column}.pane+.pane{border-left:0;border-top:1px solid var(--bd)}aside{width:auto;border-left:0;border-top:1px solid var(--bd);overflow:visible;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));align-items:start;padding-bottom:calc(16px + env(safe-area-inset-bottom))}}
+@media(max-width:560px){header{padding:8px 10px;gap:8px}header>div:first-child{min-width:0}h1{font-size:16px;line-height:1.2}.tag{font-size:9.5px;letter-spacing:1.1px}.hb{gap:5px;flex:none}.hb button,.hb a{width:36px;height:36px}aside{padding:10px;grid-template-columns:1fr}#q{padding:12px}#q .box{padding:16px 18px}}
+@media(max-height:520px) and (min-width:560px) and (orientation:landscape){body{overflow:hidden;height:100%}main{flex-direction:row}.stage,.stage.tall{flex:1;height:auto;min-height:0}.stage.two{height:auto;min-height:0;flex-direction:row}.pane+.pane{border-left:1px solid var(--bd);border-top:0}aside{display:flex;width:270px;border-left:1px solid var(--bd);border-top:0;overflow:auto;padding:8px}header{padding:5px 12px}h1{font-size:15px}.tag{display:none}.hb button,.hb a{height:30px}}
+
+
+/* --- soft, modern shapes: pill buttons, rounder glassy panels --- */
+header{border-bottom:1px solid var(--bd);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tag{color:var(--tagc)}h1{font-weight:650;letter-spacing:-.2px}
+.hb button,.hb a{border-radius:999px;background:var(--btn);border-color:var(--bd2)}
+.hb button:hover,.hb a:hover{border-color:var(--ac);color:var(--ac)}
+aside{gap:12px}
+.grp{border-radius:20px;padding:14px 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 6px 20px rgba(0,0,0,.12)}
+.grp h3{letter-spacing:1.5px}
+.seg{border-radius:999px;padding:4px;background:var(--bg0);border:1px solid var(--bd)}
+.seg button{border-radius:999px}
+.seg button.on{box-shadow:0 2px 10px rgba(200,230,90,.25)}
+.btn{border-radius:999px;padding:8px 14px}.btn.pri{box-shadow:0 4px 14px rgba(200,230,90,.25)}
+select{border-radius:12px}
+#q .box{border-radius:24px}#q h2{color:var(--ac)}body.light #q h2{color:var(--tagc)}
+.ro{border-bottom-color:var(--bd)}
+/* --- glass --- */
+body{background:radial-gradient(900px 620px at 6% -10%,rgba(214,240,106,.14),transparent 60%),radial-gradient(820px 620px at 104% 106%,rgba(233,207,120,.11),transparent 60%),radial-gradient(700px 520px at 62% 38%,rgba(143,214,196,.06),transparent 70%),var(--bg0);background-attachment:fixed}body.light{background:radial-gradient(900px 620px at 6% -10%,rgba(200,230,90,.38),transparent 60%),radial-gradient(820px 620px at 104% 106%,rgba(233,200,120,.38),transparent 60%),radial-gradient(700px 520px at 62% 38%,rgba(143,214,196,.18),transparent 70%),var(--bg0);background-attachment:fixed}
+header{background:rgba(32,32,27,.42);border-bottom:1px solid rgba(255,255,255,.07);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4)}
+body.light header{background:rgba(255,255,255,.42);border-bottom-color:rgba(0,0,0,.06)}
+main{gap:12px;padding:12px}
+.stage{border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:0 22px 50px rgba(0,0,0,.38)}
+body.light .stage{border-color:rgba(255,255,255,.9);box-shadow:0 18px 44px rgba(70,60,20,.14)}
+.cap{left:16px;top:12px}
+aside{background:transparent;border:0!important;padding:0 2px 14px}
+.grp{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.09);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 12px 32px rgba(0,0,0,.28)}
+body.light .grp{background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.48));border-color:rgba(255,255,255,.85);box-shadow:inset 0 1px 0 #fff,0 10px 26px rgba(70,60,20,.10)}
+.hb button,.hb a{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.13)}
+body.light .hb button,body.light .hb a{background:rgba(255,255,255,.62);border-color:rgba(0,0,0,.08)}
+.seg{background:rgba(0,0,0,.24);border-color:rgba(255,255,255,.06)}body.light .seg{background:rgba(60,50,20,.06);border-color:rgba(0,0,0,.04)}
+.btn{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.13)}body.light .btn{background:rgba(255,255,255,.72);border-color:rgba(0,0,0,.08)}
+.btn.pri,body.light .btn.pri{background:var(--ac);border-color:var(--ac);color:var(--actx)}
+select{background:rgba(0,0,0,.24);border-color:rgba(255,255,255,.1)}body.light select{background:rgba(255,255,255,.72)}
+#q{background:rgba(10,10,8,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#q .box{background:rgba(40,40,34,.62);border-color:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4)}body.light #q .box{background:rgba(255,255,255,.7)}
+@media(max-width:820px){main{padding:10px;gap:10px}.stage{border-radius:20px}}
+/* --- liquid glass --- */
+.grp,.seg,.btn,.hb button,.hb a{position:relative;border-color:transparent!important}
+.grp::before,.seg::before,.btn::before,.hb button::before,.hb a::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.3px;pointer-events:none;background:linear-gradient(140deg,rgba(255,255,255,.62),rgba(255,255,255,.14) 22%,rgba(255,255,255,.03) 48%,rgba(255,255,255,.10) 72%,rgba(255,255,255,.42));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+body.light .grp::before,body.light .seg::before,body.light .btn::before,body.light .hb button::before,body.light .hb a::before{background:linear-gradient(140deg,rgba(255,255,255,1),rgba(255,255,255,.55) 25%,rgba(120,110,80,.12) 55%,rgba(255,255,255,.35) 75%,rgba(255,255,255,.95))}
+.grp{box-shadow:inset 0 1px 1px rgba(255,255,255,.22),inset 0 -1px 2px rgba(0,0,0,.28),0 14px 34px rgba(0,0,0,.30)}body.light .grp{box-shadow:inset 0 1px 1px #fff,0 12px 28px rgba(70,60,20,.12)}
+.btn,.hb button,.hb a{box-shadow:inset 0 1px 1px rgba(255,255,255,.22),inset 0 -1px 2px rgba(0,0,0,.28);transition:transform .25s cubic-bezier(.3,1.3,.45,1),background .2s,color .2s}
+.btn:active,.hb button:active,.hb a:active{transform:scale(.94)}
+/* segmented control: one lime pill that slides to the chosen option */
+.seg{isolation:isolate;box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}body.light .seg{box-shadow:inset 0 1px 3px rgba(60,50,20,.12)}
+.seg .thumb{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;z-index:0;pointer-events:none;
+ background:linear-gradient(180deg,#e6f98f,var(--ac) 55%,#b9d64a);box-shadow:inset 0 1px 1px rgba(255,255,255,.75),inset 0 -1px 1px rgba(60,80,0,.25),0 4px 14px rgba(200,230,90,.32)}
+.seg.ready .thumb{transition:transform .5s cubic-bezier(.3,1.3,.45,1),width .5s cubic-bezier(.3,1.3,.45,1),opacity .2s}
+.seg button{position:relative;z-index:1;transition:color .3s ease}
+.seg.ready button.on{background:transparent!important;box-shadow:none!important}
+.seg button:active{transform:scale(.95)}
+/* checkboxes become iOS switches */
+.ck input{-webkit-appearance:none;appearance:none;width:40px!important;height:24px!important;margin:0;flex:none;border-radius:999px;position:relative;cursor:pointer;
+ background:rgba(255,255,255,.14);box-shadow:inset 0 1px 2px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.08);transition:background .3s ease}
+body.light .ck input{background:rgba(60,50,20,.14);box-shadow:inset 0 1px 2px rgba(60,50,20,.2)}
+.ck input::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:999px;background:linear-gradient(180deg,#fff,#eceae2);
+ box-shadow:0 2px 6px rgba(0,0,0,.35),inset 0 -1px 1px rgba(0,0,0,.08);transition:transform .45s cubic-bezier(.3,1.3,.45,1),width .25s ease}
+.ck input:checked,body.light .ck input:checked{background:linear-gradient(180deg,#e6f98f,var(--ac))}
+.ck input:checked::after{transform:translateX(16px)}
+.ck input:active::after{width:25px}.ck input:checked:active::after{transform:translateX(11px)}
+.ck input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.seg.ready .thumb,.ck input::after,.btn,.hb button{transition:none}}
+</style>
+<style>#mode button{flex:auto;padding-left:2px;padding-right:2px;font-size:12px;white-space:nowrap}.tb td:first-child{font-weight:600}</style>
+</head>
+<body>
+<header><div><span class="tag" data-en="Physics · Electricity">Fisica · Elettricità</span><h1 data-en="Conduction in metals">La conduzione nei metalli</h1></div>
+<div class="hb"><a href="index.html" title="Tutte le simulazioni / All simulations">⌂</a><button id="qbtn" title="Sfide / Challenges">?</button><button id="thm" title="Tema chiaro-scuro / Light-dark theme">☀</button><button id="lang" title="Lingua / Language">EN</button></div></header>
+<main><div class="stage tall"><span class="cap" id="cap"></span><canvas id="gl"></canvas><canvas id="cv"></canvas></div>
+<aside>
+<div class="grp"><h3 data-en="Experiment">Esperimento</h3>
+<div class="seg" id="mode"><button data-v="ter" class="on" data-en="Random motion">Moto caotico</button><button data-v="der" data-en="Drift">Deriva</button><button data-v="gra" data-en="Grains">Grani</button><button data-v="ohm" data-en="Ohm's law">Legge di Ohm</button></div>
+<p class="hint" id="expl" style="font-size:13px;line-height:1.5;color:var(--tx)"></p>
+</div>
+<div class="grp" id="g_met"><h3 data-en="The metal">Il metallo</h3>
+<select id="mat"><option value="0" data-en="Silver">Argento</option><option value="1" selected data-en="Copper">Rame</option><option value="2" data-en="Aluminium">Alluminio</option><option value="3" data-en="Constantan (an alloy of copper and nickel)">Costantana (lega di rame e nichel)</option></select>
+<label class="sl" id="s_T"><span class="ln"><span data-en="Temperature T">Temperatura T</span><output id="o_T"></output></span><input type="range" id="T" min="20" max="600" step="1" value="293"></label>
+<label class="sl" id="s_E"><span class="ln"><span data-en="Electric field in the wire E">Campo elettrico nel filo E</span><output id="o_E"></output></span><input type="range" id="E" min="0" max="5" step="0.1" value="2"></label>
+<label class="sl" id="s_D"><span class="ln"><span data-en="Size of the grains D">Dimensione dei grani D</span><output id="o_D"></output></span><input type="range" id="D" min="0" max="8" step="1" value="3"></label>
+<label class="sl" id="s_ci"><span class="ln"><span data-en="Impurities (foreign atoms)">Impurità (atomi estranei)</span><output id="o_ci"></output></span><input type="range" id="ci" min="0" max="3" step="0.1" value="0"></label>
+</div>
+<div class="grp" id="g_ohm"><h3 data-en="Circuit">Circuito</h3>
+<label class="sl"><span class="ln"><span data-en="Supply voltage V">Tensione del generatore V</span><output id="o_V"></output></span><input type="range" id="V" min="0" max="12" step="0.5" value="6"></label>
+<label class="sl"><span class="ln"><span data-en="Length of the wire L">Lunghezza del filo L</span><output id="o_Lw"></output></span><input type="range" id="Lw" min="1" max="10" step="0.5" value="5"></label>
+<label class="sl"><span class="ln"><span data-en="Diameter of the wire d">Diametro del filo d</span><output id="o_dw"></output></span><input type="range" id="dw" min="0.05" max="0.2" step="0.01" value="0.1"></label>
+<label class="ck"><input type="checkbox" id="bath" checked><span data-en="Thermostatic bath: the temperature stays constant">Bagno termostatico: la temperatura resta costante</span></label>
+</div>
+<div class="grp" id="g_tab"><h3 data-en="Table of measurements">Tabella delle misure</h3>
+<div class="row"><button class="btn pri" id="rec" data-en="● Record a measurement">● Registra una misura</button><button class="btn" id="clr" data-en="Clear">Cancella</button></div>
+<table class="tb" id="tbl"></table>
+</div>
+<div class="grp" id="g_show"><h3 data-en="Show">Mostra</h3>
+<label class="ck"><input type="checkbox" id="trl" checked><span data-en="Trails of the electrons">Scie degli elettroni</span></label>
+<label class="ck"><input type="checkbox" id="fol" checked><span data-en="Follow one electron">Segui un elettrone</span></label>
+<label class="ck" id="c_vsp"><input type="checkbox" id="vsp" checked><span data-en="Velocities of the electrons">Velocità degli elettroni</span></label>
+<label class="ck" id="c_cnt"><input type="checkbox" id="cnt" checked><span data-en="Counter on a cross-section">Contatore su una sezione</span></label>
+<div class="row"><button class="btn" id="pau"></button><button class="btn" id="rst" data-en="↺ Reset the counter">↺ Azzera il contatore</button></div>
+</div>
+<div class="grp" id="g_ch"><h3 id="chT"></h3><canvas id="g1" class="gc"></canvas></div>
+<div class="grp"><h3 data-en="Measurements">Misure</h3>
+<div class="ro"><span id="l1"></span><b id="r1" class="c-yl"></b></div>
+<div class="ro"><span id="l2"></span><b id="r2" class="c-cy"></b></div>
+<div class="ro"><span id="l3"></span><b id="r3"></b></div>
+<div class="ro"><span id="l4"></span><b id="r4"></b></div>
+<div class="ro"><span id="l5"></span><b id="r5"></b></div>
+<div class="ro"><span id="l6"></span><b id="r6"></b></div>
+<p class="hint" id="hint"></p>
+</div>
+</aside></main>
+<div id="q" class="hidden"><div class="box"><h2 data-en="Can you…?">Riesci a…?</h2><ul>
+<li data-en="…check that, with no field, the balance of the counter stays close to zero, even though very many electrons cross the section?">…verificare che, senza campo, il saldo del contatore resta vicino a zero anche se la sezione è attraversata da moltissimi elettroni?</li>
+<li data-en="…estimate how many collisions an electron in copper undergoes in one second at room temperature?">…stimare quanti urti subisce in un secondo un elettrone del rame, a temperatura ambiente?</li>
+<li data-en="…explain why aluminium has more free electrons than copper, but conducts worse?">…spiegare perché l'alluminio ha più elettroni liberi del rame, ma conduce peggio?</li>
+<li data-en="…find the size of the grains at which the resistivity of copper doubles compared with a single crystal?">…trovare la dimensione dei grani per cui la resistività del rame raddoppia rispetto al monocristallo?</li>
+<li data-en="…find below which temperature, with 0.5% of impurities, the foreign atoms slow the electrons down more than the vibrations of the ions do?">…scoprire sotto quale temperatura, con lo 0,5% di impurità, gli atomi estranei frenano gli elettroni più delle vibrazioni degli ioni?</li>
+<li data-en="…get R from the slope of the I–V graph, and predict how it changes if you double the length of the wire, or its diameter?">…ricavare R dalla pendenza del grafico I–V, e prevedere come cambia se raddoppi la lunghezza del filo, o il suo diametro?</li>
+<li data-en="…explain why the graph bends without the thermostatic bath, and find the metal for which it stays straight?">…spiegare perché senza bagno termostatico il grafico si piega, e trovare il metallo per cui resta dritto?</li>
+</ul></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let LANG='it';try{if(localStorage.getItem('simLang')==='en')LANG='en';}catch(e){}
+const L=(it,en)=>LANG==='it'?it:en;
+const FONT='system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
+const THEMES={dark:{bg:'#1d1d1a',grid:'#292925',grid2:'#393832',ax:'#5e5c50',tx:'#f1efe6',mu:'#a5a291',panel:'rgba(34,34,30,.92)',gnd:'#34332c',wall:'#57554a',glass:'#bdb9a5',wire:'#a9a592',fg:'255,253,240',line:'200,226,150',base:[29,29,26],pos:[242,112,92],neg:[104,168,230],ramp:['#4a4840','#3a3932'],road:[58,57,50],slab:[52,50,44],cy:'#8fd6c4',pk:'#f2917c',yl:'#e9cf78',gr:'#c9ec62',or:'#f0a35e',pu:'#b9a8e6',rd:'#ef6b5b',bl:'#86aee6'},
+light:{bg:'#f6f4ee',grid:'#e8e5dc',grid2:'#d6d2c5',ax:'#a39f8e',tx:'#23231d',mu:'#6c695b',panel:'rgba(251,250,246,.94)',gnd:'#dcd8cc',wall:'#a8a493',glass:'#77735f',wire:'#7d796a',fg:'35,35,25',line:'95,125,20',base:[246,244,238],pos:[200,80,60],neg:[50,120,190],ramp:['#d8d4c6','#c8c3b2'],road:[180,176,162],slab:[210,206,194],cy:'#2f8f7a',pk:'#c4553f',yl:'#9a7410',gr:'#5f8a12',or:'#c26a1a',pu:'#6e55b8',rd:'#c53a2b',bl:'#2f64b0'}};
+const C=Object.assign({},THEMES.dark);const fa=a=>'rgba('+C.fg+','+a+')';
+function nf(x,d=1){if(!isFinite(x))return '–';let s=x.toFixed(d);if(+s===0)s=(0).toFixed(d);return LANG==='it'?s.replace('.',','):s;}
+const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+function sci(x,d=2){if(x===0||!isFinite(x))return nf(x,d);const a=Math.abs(x);if(a>=0.01&&a<10000)return nf(x,a>=100?1:d);let e=Math.floor(Math.log10(a)),m=x/10**e;if(Math.abs(+m.toFixed(d))>=10){m/=10;e++;}return nf(m,d)+'·10'+String(e).split('').map(ch=>SUP[ch]).join('');}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));const TS=matchMedia('(pointer:coarse)').matches?1.6:1;
+function fit(cv){const d=window.devicePixelRatio||1,r=cv.getBoundingClientRect(),w=Math.max(60,Math.round(r.width)),h=Math.max(60,Math.round(r.height)),pw=Math.round(w*d),ph=Math.round(h*d);if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph;}const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);cv.W=w;cv.H=h;return c;}
+function loop(fn){let t0=performance.now();function f(t){const dt=Math.min(0.05,Math.max(0,(t-t0)/1000));t0=t;fn(dt);requestAnimationFrame(f);}requestAnimationFrame(f);}
+function pointer(cv,h){cv.style.touchAction='none';const p=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};};let lt=0,lx=0,ly=0,syn=0,pid=null;
+ cv.addEventListener('pointerdown',e=>{if(pid!==null&&e.pointerType==='touch')return;pid=e.pointerId;try{cv.setPointerCapture(e.pointerId);}catch(_){}const q=p(e);h.down&&h.down(q,e);
+  if(e.pointerType!=='mouse'){const n=performance.now();if(n-lt<350&&Math.hypot(q.x-lx,q.y-ly)<32){lt=0;syn=n;h.dbl&&h.dbl(q,e);}else{lt=n;lx=q.x;ly=q.y;}}});
+ cv.addEventListener('pointermove',e=>{if(pid!==null&&e.pointerId!==pid)return;h.move&&h.move(p(e),e);});
+ const up=e=>{if(e.pointerId!==pid)return;pid=null;h.up&&h.up(p(e),e);};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ cv.addEventListener('contextmenu',e=>e.preventDefault());
+ cv.addEventListener('dblclick',e=>{if(performance.now()-syn<700)return;h.dbl&&h.dbl(p(e),e);});}
+function rr(c,x,y,w,h,r){r=Math.min(r,Math.abs(w)/2,Math.abs(h)/2);c.beginPath();c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.quadraticCurveTo(x+w,y,x+w,y+r);c.lineTo(x+w,y+h-r);c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);c.lineTo(x+r,y+h);c.quadraticCurveTo(x,y+h,x,y+h-r);c.lineTo(x,y+r);c.quadraticCurveTo(x,y,x+r,y);c.closePath();}
+function arrow(c,x1,y1,x2,y2,col,w=3,dash){const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy);if(l<1.5)return;const ux=dx/l,uy=dy/l,hd=Math.min(l,6+w*2.4);c.save();c.strokeStyle=c.fillStyle=col;c.lineWidth=w;c.lineCap='round';if(dash)c.setLineDash(dash);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2-ux*hd*.8,y2-uy*hd*.8);c.stroke();c.setLineDash([]);c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-ux*hd-uy*hd*.5,y2-uy*hd+ux*hd*.5);c.lineTo(x2-ux*hd+uy*hd*.5,y2-uy*hd-ux*hd*.5);c.closePath();c.fill();c.restore();}
+function txt(c,s,x,y,col=C.tx,size=13,al='left',bold){c.font=(bold?'700 ':'')+size+'px '+FONT;c.fillStyle=col;c.textAlign=al;c.textBaseline='middle';c.fillText(s,x,y);}
+function bubble(c,x,y,lines,col=C.yl){c.save();c.font='700 14px '+FONT;let w=0;lines.forEach((s,i)=>{c.font=(i?'12px ':'700 14px ')+FONT;w=Math.max(w,c.measureText(s).width);});const h=lines.length*18+10;w+=20;x=clamp(x,6,c.canvas.W-w-6);y=clamp(y,6,c.canvas.H-h-6);c.fillStyle=C.panel;rr(c,x,y,w,h,9);c.fill();c.strokeStyle=col;c.lineWidth=1.2;c.stroke();lines.forEach((s,i)=>txt(c,s,x+10,y+14+i*18,i?C.mu:col,i?12:14,'left',!i));c.restore();}
+function nice(range,n){const r=range/Math.max(1,n),p=10**Math.floor(Math.log10(r)),m=r/p;return(m<1.5?1:m<3.5?2:m<7.5?5:10)*p;}
+function tick(v,s){const d=Math.max(0,-Math.floor(Math.log10(s)+1e-9));if(Math.abs(v)>=1e5||(Math.abs(v)<1e-3&&v!==0&&d>4))return sci(v,1);return nf(v,Math.min(d,4));}
+function chart(c,x,y,w,h,o){const ml=46,mb=28,mt=18,mr=12,px=x+ml,py=y+mt,pw=w-ml-mr,ph=h-mt-mb;let{xmin=0,xmax=1,ymin=0,ymax=1}=o;if(!(ymax-ymin>1e-12))ymax=ymin+1;if(!(xmax-xmin>1e-12))xmax=xmin+1;
+ const X=v=>px+(v-xmin)/(xmax-xmin)*pw,Y=v=>py+ph-(v-ymin)/(ymax-ymin)*ph;
+ c.save();c.fillStyle=C.panel;rr(c,x,y,w,h,10);c.fill();c.strokeStyle=C.grid2;c.lineWidth=1;c.stroke();
+ c.font='10.5px '+FONT;c.textBaseline='middle';
+ const sx=nice(xmax-xmin,pw/58),sy=nice(ymax-ymin,ph/(ph>320?46:30));
+ for(let v=Math.ceil(xmin/sx-1e-9)*sx;v<=xmax+sx*1e-6;v+=sx){const q=X(v);c.strokeStyle=Math.abs(v)<sx*1e-6?C.ax:C.grid;c.beginPath();c.moveTo(q,py);c.lineTo(q,py+ph);c.stroke();c.fillStyle=C.mu;c.textAlign='center';c.fillText(tick(Math.abs(v)<sx*1e-6?0:v,sx),q,py+ph+10);}
+ for(let v=Math.ceil(ymin/sy-1e-9)*sy;v<=ymax+sy*1e-6;v+=sy){const q=Y(v);c.strokeStyle=Math.abs(v)<sy*1e-6?C.ax:C.grid;c.beginPath();c.moveTo(px,q);c.lineTo(px+pw,q);c.stroke();c.fillStyle=C.mu;c.textAlign='right';c.fillText(tick(Math.abs(v)<sy*1e-6?0:v,sy),px-5,q);}
+ c.fillStyle=C.tx;c.font='600 11px '+FONT;c.textAlign='right';if(o.xl)c.fillText(o.xl,x+w-8,y+h-8);c.textAlign='left';if(o.yl)c.fillText(o.yl,x+8,y+9);
+ c.beginPath();c.rect(px,py,pw,ph);c.clip();
+ for(const s of o.series||[]){if(!s.pts.length)continue;c.strokeStyle=c.fillStyle=s.col;if(s.line!==false&&!s.dots){c.lineWidth=s.w||2.2;c.lineJoin='round';c.beginPath();s.pts.forEach((p,i)=>i?c.lineTo(X(p[0]),Y(p[1])):c.moveTo(X(p[0]),Y(p[1])));c.stroke();}
+  if(s.dots){for(const p of s.pts){c.beginPath();c.arc(X(p[0]),Y(p[1]),s.r||2.6,0,7);c.fill();}}
+  if(s.end){const p=s.pts[s.pts.length-1];c.beginPath();c.arc(X(p[0]),Y(p[1]),4.5,0,7);c.fill();}}
+ c.restore();return{X,Y,px,py,pw,ph};}
+/* --- controls --- */
+const P={},_upd=[];
+function _fire(id){if(typeof onParam==='function')onParam(id);}
+function slider(id,fmt){const el=$('#'+id),o=$('#o_'+id);const u=()=>{P[id]=+el.value;if(o)o.textContent=fmt?fmt(P[id]):P[id];};el.addEventListener('input',()=>{u();_fire(id);});_upd.push(u);u();}
+function setS(id,v){$('#'+id).value=v;refreshUI();}
+function check(id){const el=$('#'+id);const u=()=>{P[id]=el.checked;};el.addEventListener('change',()=>{u();_fire(id);});_upd.push(u);u();}
+function sel(id){const el=$('#'+id);const u=()=>{P[id]=el.value;};el.addEventListener('change',()=>{u();_fire(id);});_upd.push(u);u();}
+function seg(id){const el=$('#'+id);const set=v=>{P[id]=v;[...el.children].forEach(b=>b.classList.toggle('on',b.dataset.v===v));};el.addEventListener('click',e=>{const b=e.target.closest('button');if(b){set(b.dataset.v);_fire(id);}});const on=el.querySelector('.on');set(on?on.dataset.v:el.children[0].dataset.v);}
+function refreshUI(){_upd.forEach(u=>u());}
+function ro(id,s){const e=$('#'+id);if(e&&e.textContent!==s)e.textContent=s;}
+function applyLang(){$$('[data-en]').forEach(e=>{if(e.dataset.it===undefined)e.dataset.it=e.innerHTML;e.innerHTML=LANG==='it'?e.dataset.it:e.dataset.en;});document.documentElement.lang=LANG;$('#lang').textContent=LANG==='it'?'EN':'IT';document.title=$('h1').textContent;refreshUI();if(typeof onLang==='function')onLang();}
+function shade(rgb,f){return'rgb('+rgb.map(v=>clamp(v*f,0,255)|0)+')';}
+function cam3(cx,cy,S,az,el){const ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);return{S,ce,se,ca,sa,sx:sa<0?1:-1,p:(x,y,z)=>{const xr=x*ca+z*sa,zr=-x*sa+z*ca;return[cx+xr*S,cy-(y*ce-zr*se)*S];}};}
+function poly3(c,cam,pts,fill,stroke,al=1){c.save();c.globalAlpha=al;c.beginPath();pts.forEach((p,i)=>{const m=cam.p(p[0],p[1],p[2]);i?c.lineTo(m[0],m[1]):c.moveTo(m[0],m[1]);});c.closePath();if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.stroke();}c.restore();}
+function box3(c,cam,x0,x1,y0,y1,z0,z1,rgb,al=1,stroke){const xs=cam.sx>0?x1:x0;c.lineWidth=1;c.lineJoin='round';
+ poly3(c,cam,[[xs,y0,z0],[xs,y0,z1],[xs,y1,z1],[xs,y1,z0]],shade(rgb,.62),stroke,al);poly3(c,cam,[[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],shade(rgb,.84),stroke,al);poly3(c,cam,[[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]],shade(rgb,1.1),stroke,al);}
+let LIGHT=false;function setTheme(l){LIGHT=l;Object.assign(C,THEMES[l?'light':'dark']);document.body.classList.toggle('light',l);$('#thm').textContent=l?'☾':'☀';try{localStorage.setItem('simTheme',l?'light':'dark');}catch(e){}if(typeof onTheme==='function')onTheme();}
+$('#thm').onclick=()=>setTheme(!LIGHT);
+$('#lang').onclick=()=>{LANG=LANG==='it'?'en':'it';try{localStorage.setItem('simLang',LANG);}catch(e){}applyLang();};
+$('#qbtn').onclick=()=>$('#q').classList.remove('hidden');
+$('#q').onclick=()=>$('#q').classList.add('hidden');
+try{if(localStorage.getItem('simTheme')==='light')setTheme(true);}catch(e){}
+
+
+/* sliding pill for the segmented controls: follows the button marked "on", wherever and however it changes */
+function segPlace(el){const t=el.querySelector(':scope>.thumb'),b=el.querySelector(':scope>button.on');if(!t)return;if(!b||!b.offsetWidth){t.style.opacity=0;return;}
+ t.style.opacity=1;t.style.width=b.offsetWidth+'px';t.style.transform='translateX('+b.offsetLeft+'px)';if(!el.classList.contains('ready'))requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('ready')));}
+function segThumbs(){$$('.seg').forEach(el=>{if(el.querySelector(':scope>.thumb'))return segPlace(el);const t=document.createElement('span');t.className='thumb';el.appendChild(t);
+ new MutationObserver(()=>segPlace(el)).observe(el,{subtree:true,attributes:true,attributeFilter:['class'],childList:true,characterData:true});
+ if(window.ResizeObserver)new ResizeObserver(()=>segPlace(el)).observe(el);segPlace(el);});}
+segThumbs();
+</script>
+<script>
+'use strict';
+/* Units: in the crystal view 1 unit = 1 nanometre (the ions are drawn about ten times farther apart than they are), and time runs in slow motion;
+   in the circuit the units are free. The physics is the free-electron model: Fermi speed, collisions, drift, Matthiessen's rule. */
+const cv=$('#cv'),gl=$('#gl'),g1=$('#g1');let W=0,H=0,c,clock=0;
+const EXPL={ter:['Un metallo è un reticolo ordinato di ioni positivi immerso in un «mare» di elettroni liberi: ogni atomo di rame ne cede uno. Gli elettroni corrono in tutte le direzioni a circa 1600 km/s (la velocità di Fermi, un effetto quantistico che quasi non dipende dalla temperatura). Ogni tanto uno ione che vibra ne devia uno: tra un urto e l\'altro un elettrone percorre in media qualche decina di nanometri, il cammino libero medio λ. Il moto è caotico: la sezione è attraversata da tanti elettroni verso destra quanti verso sinistra, e la corrente è nulla.',
+  'A metal is an orderly lattice of positive ions immersed in a “sea” of free electrons: each copper atom gives up one. The electrons race in every direction at about 1600 km/s (the Fermi speed, a quantum effect that hardly depends on temperature). Now and then a vibrating ion knocks one off course: between two collisions an electron travels a few tens of nanometres on average, the mean free path λ. The motion is random: as many electrons cross the section to the right as to the left, and there is no current.'],
+ der:['Ora nel filo c\'è un campo elettrico E. Tra un urto e l\'altro ogni elettrone viene accelerato in verso opposto al campo, e la sua traiettoria si incurva; a ogni urto riparte in una direzione a caso e perde la velocità guadagnata. Il risultato è una lenta deriva di tutta la nube di elettroni, con velocità media v_d = μE. La mobilità μ = eτ/m cresce con il tempo medio τ tra due urti. La deriva vera è di pochi millimetri al secondo: nel disegno è ingrandita 20 milioni di volte.',
+  'Now there is an electric field E in the wire. Between two collisions each electron is accelerated opposite to the field, and its path bends; at each collision it sets off in a random direction and loses the speed it had gained. The result is a slow drift of the whole cloud of electrons, with average velocity v_d = μE. The mobility μ = eτ/m grows with the mean time τ between two collisions. The real drift is a few millimetres per second: in the drawing it is magnified 20 million times.'],
+ gra:['Un filo vero non è un cristallo unico: è un mosaico di piccoli cristalli, i grani (o domini cristallini), ognuno con il reticolo orientato a modo suo. Sui bordi tra due grani gli atomi sono in disordine, e molti elettroni vengono respinti indietro. Anche gli atomi estranei (impurità) e le vibrazioni degli ioni li deviano. Ogni ostacolo in più accorcia il cammino libero medio, riduce la mobilità e quindi la corrente. Le resistività dovute alle tre cause si sommano: è la regola di Matthiessen.',
+  'A real wire is not a single crystal: it is a mosaic of small crystals, the grains (or crystal domains), each with its lattice oriented its own way. At the boundaries between two grains the atoms are disordered, and many electrons are thrown back. Foreign atoms (impurities) and the vibrations of the ions deflect them too. Every extra obstacle shortens the mean free path, lowers the mobility and therefore the current. The resistivities due to the three causes add up: this is Matthiessen\'s rule.'],
+ ohm:['Il filo ora è in un circuito, e la lente mostra che cosa succede al suo interno. La corrente conta quanti elettroni attraversano una sezione ogni secondo: I = n·e·v_d·A. La velocità di deriva è v_d = μE e il campo nel filo è E = V/L; quindi I = (n·e·μ·A/L)·V. La corrente è proporzionale alla tensione: è la prima legge di Ohm, V = R·I. Registra alcune misure e guarda il grafico. La legge vale finché la temperatura resta costante: prova a togliere il bagno termostatico.',
+  'The wire is now in a circuit, and the lens shows what happens inside it. The current counts how many electrons cross a section each second: I = n·e·v_d·A. The drift velocity is v_d = μE and the field in the wire is E = V/L; so I = (n·e·μ·A/L)·V. The current is proportional to the voltage: this is Ohm\'s law, V = R·I. Record a few measurements and look at the graph. The law holds as long as the temperature stays constant: try removing the thermostatic bath.']};
+const CHT={ter:['Distanza percorsa tra due urti','Distance travelled between two collisions'],der:['Velocità di deriva e campo, a 20 °C','Drift velocity and field, at 20 °C'],
+ gra:['Resistività e temperatura','Resistivity and temperature'],ohm:['Caratteristica corrente-tensione del filo','Current–voltage characteristic of the wire']};
+</script>
+<script>
+'use strict';
+/* ------------------------------------------------------------------ the physics ------------------------------------------------------------------ */
+/* Free-electron model of a metal. Each kind of obstacle gives the electrons a mean free path λ; the obstacles add up as
+   1/λ = 1/λ(vibrations) + 1/λ(impurities) + 1/λ(grain boundaries), and the resistivity is ρ = m·v_F/(n·e²·λ) (Matthiessen's rule). */
+const QE=1.602e-19,ME=9.109e-31;
+const TSC=1e-14; /* slow motion: 1 s on screen = 10 fs */
+const XD=2e7;    /* the drift is drawn 20 million times faster than it is */
+/* the metals: free electrons per m³, Fermi speed, resistivity at 293 K, Debye temperature of the resistivity (Bloch–Grüneisen) */
+const MET=[{n:5.86e28,vF:1.39e6,r:1.59e-8,th:200,ion:'Ag⁺',name:['argento','silver'],col:0xe4e7ee},
+ {n:8.47e28,vF:1.57e6,r:1.68e-8,th:333,ion:'Cu⁺',name:['rame','copper'],col:0xe08b5c},
+ {n:18.1e28,vF:2.03e6,r:2.65e-8,th:395,ion:'Al³⁺',name:['alluminio','aluminium'],col:0xc9d0da},
+ {n:8.47e28,vF:1.57e6,r:4.9e-7,th:333,ion:'Cu⁺',name:['costantana','constantan'],col:0xe08b5c,alloy:.45,wcol:0xd2c9bf}];
+/* Bloch–Grüneisen: the resistivity due to the vibrations of the ions goes as T⁵ at low temperature and as T at high temperature */
+function bgG(t){if(t<=0)return 0;const X=1/t,n=160,h=X/n;let s=0;for(let i=1;i<=n;i++){const x=i*h,ex=Math.exp(-x),f=x**5*ex/((1-ex)*(1-ex));s+=(i===n?1:i%2?4:2)*f;}return t**5*s*h/3;}
+const G293=MET.map(M=>bgG(293/M.th));
+/* constantan: the disorder of the alloy gives almost all of its resistivity, which therefore hardly changes with temperature */
+const RALLOY=4.9e-7-.15*MET[1].r;
+function rhoPh(m,T){const M=MET[m];return M.alloy?.15*MET[1].r*bgG(T/333)/G293[1]:M.r*bgG(T/M.th)/G293[m];}
+const RL=m=>ME*MET[m].vF/(MET[m].n*QE*QE);/* ρ·λ, the same for every kind of collision */
+/* impurities: about 1 μΩ·cm for each 1 % of foreign atoms; grain boundaries: λ = D, the size of the grains (Mayadas–Shatzkes with a reflection of 40 %) */
+function rhoParts(m,T,ci,D){const ph=rhoPh(m,T),imp=MET[m].alloy?RALLOY:ci*1e-8,gb=D===Infinity?0:RL(m)/(D*1e-9);return{ph,imp,gb,tot:ph+imp+gb};}
+/* ------------------------------------------------------------------ the crystal view: a slice 80 nm × 44 nm, periodic in both directions ------------------------------------------------------------------ */
+const MW=80,MD=44,HX=MW/2,HZ=MD/2,AREA=MW*MD,LA=3.2,LY=1.35,GC=.5,GW=MW/GC,GH=MD/GC,IMPB=1.9;
+const DG=[10,12,15,20,25,30,40,50,Infinity];
+const seeded=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+const pwx=d=>d-MW*Math.round(d/MW),pwz=d=>d-MD*Math.round(d/MD);
+const gidx=(x,z)=>{let i=(x+HX)/GC|0,j=(z+HZ)/GC|0;if(i<0)i=0;else if(i>=GW)i=GW-1;if(j<0)j=0;else if(j>=GH)j=GH-1;return j*GW+i;};
+let MS=null,EL=null;
+/* grains: seeds spread evenly (best of 16 random candidates), each grain the region closest to its seed, with its own orientation */
+/* how many impurities to draw so that they give the mean free path lam (nm), and the chance that each one deflects an electron that meets it.
+   Calibrated on the simulation itself: N impurities give λ = AREA/(K·2b·N) with K = 2.4 + 0.055·N */
+function impCount(lam){if(!(lam<1e9))return[0,1];const Q=AREA/(2*IMPB*lam),nf=(-2.4+Math.sqrt(5.76+.22*Q))/.11;if(nf<=1e-6)return[0,1];const n=Math.ceil(nf-1e-6);return[n,nf/n];}
+function buildStructure(m,D,nImp,qImp){const rr=seeded(9173),M=MET[m],ng=D===Infinity?1:Math.max(2,Math.round(AREA/(Math.PI*D*D/4))),seeds=[];
+ if(ng===1)seeds.push({x:0,z:0,a:0,h:.08});
+ else for(let k=0;k<ng;k++){let best=null,bd=-1;for(let t=0;t<(k?16:1);t++){const x=(rr()-.5)*MW,z=(rr()-.5)*MD;let dm=1e18;for(const s of seeds){const dx=pwx(x-s.x),dz=pwz(z-s.z);dm=Math.min(dm,dx*dx+dz*dz);}if(dm>bd){bd=dm;best={x,z};}}
+  best.a=rr()*Math.PI/3;best.h=rr();seeds.push(best);}
+ const gm=new Uint8Array(GW*GH);
+ const near2=(x,z)=>{let b=0,b2=0,d1=1e18,d2=1e18;for(let k=0;k<ng;k++){const dx=pwx(x-seeds[k].x),dz=pwz(z-seeds[k].z),d=dx*dx+dz*dz;if(d<d1){d2=d1;b2=b;d1=d;b=k;}else if(d<d2){d2=d;b2=k;}}return[b,d1,d2,b2];};
+ if(ng>1)for(let j=0;j<GH;j++)for(let i=0;i<GW;i++)gm[j*GW+i]=near2(-HX+(i+.5)*GC,-HZ+(j+.5)*GC)[0];
+ /* the ions: one close-packed layer (a (111) plane of the face-centred cubic lattice), just below the plane where the electrons are drawn */
+ const ions=[],R_=Math.ceil(Math.hypot(MW,MD)/(LA*.86))+1;
+ for(let k=0;k<ng;k++){const s=seeds[k],ca=Math.cos(s.a),sa=Math.sin(s.a),a1x=LA*ca,a1z=LA*sa,a2x=LA*(ca/2-sa*.8660254),a2z=LA*(sa/2+ca*.8660254);
+  for(const[ly,o]of[[-LY,0]]){const ox=(a1x+a2x)*o,oz=(a1z+a2z)*o;
+   for(let i=-R_;i<=R_;i++)for(let j=-R_;j<=R_;j++){const x=s.x+ox+i*a1x+j*a2x,z=s.z+oz+i*a1z+j*a2z;
+    if(x<-HX+.5||x>HX-.5||z<-HZ+.5||z>HZ-.5)continue;
+    if(ng>1){if(gm[gidx(x,z)]!==k)continue;const q=near2(x,z);if(q[0]!==k)continue;
+     /* near a boundary the atoms of the two grains would overlap: the boundary is a thin disordered layer */
+     const sb=seeds[q[3]],dl=Math.hypot(pwx(sb.x-s.x),pwz(sb.z-s.z));if((q[2]-q[1])/(2*dl)<.32*LA)continue;}
+    ions.push({x,y:ly,z,g:k,t:0});}}}
+ /* foreign atoms take the place of some ions, in a fixed random order (more impurities = the same ones plus some more) */
+ const ord=ions.map((_,i)=>i),r2=seeded(5557);for(let i=ord.length-1;i>0;i--){const j=r2()*(i+1)|0;const t=ord[i];ord[i]=ord[j];ord[j]=t;}
+ const imp=[];
+ if(M.alloy){for(let i=0;i<ord.length*M.alloy;i++)ions[ord[i]].t=1;}
+ else for(const i of ord){if(imp.length>=nImp)break;const o=ions[i];let ok=true;for(const j of imp){const q=ions[j];if(Math.hypot(pwx(o.x-q.x),pwz(o.z-q.z))<2.4*IMPB){ok=false;break;}}if(ok){o.t=1;imp.push(i);}}
+ const ig=[];for(let i=0;i<220;i++)ig.push([]);
+ const impPos=imp.map(i=>[ions[i].x,ions[i].z]);impPos.forEach((p,k)=>ig[Math.min(10,(p[1]+HZ)/4|0)*20+Math.min(19,(p[0]+HX)/4|0)].push(k));
+ return{m,D,ng,seeds,gm,ions,imp,impPos,ig,qImp:qImp||1,deff:2*Math.sqrt(AREA/(Math.PI*ng))};}
+function nearImp(x,z){const ci=(x+HX)/4|0,cj=(z+HZ)/4|0;for(let dj=-1;dj<=1;dj++){const jj=(cj+dj+11)%11;for(let di=-1;di<=1;di++){const ii=(ci+di+20)%20;
+ for(const k of MS.ig[jj*20+ii]){const p=MS.impPos[k],dx=pwx(x-p[0]),dz=pwz(z-p[1]);if(dx*dx+dz*dz<IMPB*IMPB)return k;}}}return -1;}
+function initElectrons(n,vF){const e={n,x:new Float32Array(n),z:new Float32Array(n),vx:new Float32Array(n),vz:new Float32Array(n),g:new Uint8Array(n),li:new Int16Array(n).fill(-1),fp:new Float32Array(n)};
+ for(let i=0;i<n;i++){e.x[i]=(Math.random()-.5)*MW;e.z[i]=(Math.random()-.5)*MD;const a=Math.random()*6.2831853;e.vx[i]=vF*Math.cos(a);e.vz[i]=vF*Math.sin(a);e.g[i]=MS.gm[gidx(e.x[i],e.z[i])];}return e;}
+const CNT={r:0,l:0,t:0};
+/* one step for every electron. p: Fermi speed vF, acceleration ax from the field, λ of the vibrations (lph) and of the alloy disorder (lal),
+   probability pR that a grain boundary throws an electron back. ev(i,kind,x,z) is told of every collision: 0 vibration, 1 impurity, 2 boundary, 3 alloy */
+function microStep(dt,p,ev){const n=EL.n,X=EL.x,Z=EL.z,VX=EL.vx,VZ=EL.vz,G=EL.g,LI=EL.li,FP=EL.fp,gm=MS.gm,multi=MS.ng>1,hasImp=MS.imp.length>0,vF=p.vF;
+ const hk=p.ax*dt/2;/* the field pushes in two half-kicks, before and after the collisions: the drift then comes out right even when collisions are very frequent */
+ for(let i=0;i<n;i++){let vx=VX[i]+hk,vz=VZ[i],sp=Math.hypot(vx,vz);if(sp>p.vmax){vx*=p.vmax/sp;vz*=p.vmax/sp;sp=p.vmax;}
+  const x0=X[i],z0=Z[i];let x=x0+vx*dt,z=z0+vz*dt,k=-1;
+  let xw=x>=HX?x-MW:x<-HX?x+MW:x,zw=z>=HZ?z-MD:z<-HZ?z+MD:z;
+  if(multi){const g2=gm[gidx(xw,zw)];if(g2!==G[i]){if(Math.random()<p.pR){
+    /* thrown back: a new direction at random, into the grain it came from */
+    const s1=MS.seeds[G[i]],s2=MS.seeds[g2],ax_=pwx(s1.x-x0),az_=pwz(s1.z-z0),bx=pwx(s2.x-x0),bz=pwz(s2.z-z0);let nx=bx-ax_,nz=bz-az_;const nl=Math.hypot(nx,nz)||1;nx/=nl;nz/=nl;
+    const f=Math.asin(2*Math.random()-1),cf=Math.cos(f),sf=Math.sin(f);vx=(-nx*cf+nz*sf)*vF;vz=(-nx*sf-nz*cf)*vF;x=xw=x0;z=zw=z0;k=2;}
+   else G[i]=g2;}}
+  if(x0<0&&x>=0)CNT.r++;else if(x0>=0&&x<0)CNT.l++;
+  if(k<0&&hasImp){const q=nearImp(xw,zw);if(q>=0){if(q!==LI[i]&&(LI[i]=q,Math.random()<MS.qImp)){
+    /* bounced off the impurity: a direction at random, pointing away from it */
+    const pp=MS.impPos[q];let rx=pwx(xw-pp[0]),rz=pwz(zw-pp[1]);const rl=Math.hypot(rx,rz)||1;rx/=rl;rz/=rl;const a=Math.random()*6.2831853;let dx=Math.cos(a),dz=Math.sin(a);const dd=dx*rx+dz*rz;if(dd<0){dx-=2*dd*rx;dz-=2*dd*rz;}
+    vx=dx*vF;vz=dz*vF;k=1;}}else LI[i]=-1;}
+  const ds=sp*dt;FP[i]+=ds;
+  /* vibrations and alloy disorder strike at random times, on average every τ = λ/v_F */
+  if(k<0&&Math.random()<1-Math.exp(-dt*vF/p.lph)){const a=Math.random()*6.2831853;vx=vF*Math.cos(a);vz=vF*Math.sin(a);k=0;}
+  if(k<0&&p.lal>0&&Math.random()<1-Math.exp(-dt*vF/p.lal)){const a=Math.random()*6.2831853;vx=vF*Math.cos(a);vz=vF*Math.sin(a);k=3;}
+  X[i]=xw;Z[i]=zw;VX[i]=vx+hk;VZ[i]=vz;
+  if(k>=0){if(ev)ev(i,k,xw,zw);FP[i]=0;}}}
+function microAdvance(dt,p,ev){const ns=Math.max(1,Math.ceil(p.vF*1.7*dt/.5));for(let s=0;s<ns;s++)microStep(dt/ns,p,ev);}
+/* the state of the metal: resistivity and its parts, mean free path, time between collisions, mobility, drift */
+function condOf(m,T,ci,D,E){const M=MET[m],r=rhoParts(m,T,ci,D),rl=RL(m),lam=rl/r.tot,tau=lam/M.vF,mu=QE*tau/ME;return{m,M,T,ci,D,E,r,rl,lam,tau,mu,vd:mu*E,J:E/r.tot};}
+/* what the crystal view needs, in nanometres and seconds on screen. The drift is magnified XD times; above 30 % of v_F it is squeezed, so that the drawing stays readable.
+   A grain boundary throws back a fraction pR of the electrons that reach it, chosen so that the drawn grains give λ = D.
+   Calibrated on the simulation: the boundaries give λ = c·D_drawn·(1−pR)/pR, with c = 0.25 when they are the only obstacle and 0.30 when other collisions are frequent. */
+function simParams(k){const vF=k.M.vF*1e9*TSC,lph=Math.min(1e7,k.rl/Math.max(k.r.ph,1e-30)*1e9),lal=k.M.alloy?k.rl/k.r.imp*1e9:0,lim=k.r.imp>0?k.rl/k.r.imp*1e9:1e9;
+ const rd=XD*k.vd/k.M.vF,rc=rd<=.3?rd:.3+.25*Math.tanh((rd-.3)/.25),sc=rd>1e-12?rc/rd:1;let pR=0;
+ if(MS&&MS.ng>1){const lo=1/(1/lph+1/lim),cc=.25+.055*(1-Math.exp(-8*k.D/lo));pR=1/(1+k.D/(cc*MS.deff));}
+ return{vF,lph,lal,ax:XD*QE*k.E/ME*1e9*TSC*TSC*sc,pR,vmax:3*vF,rd:rc};}
+function structFor(m,D,ci){const M=MET[m],lam=M.alloy||!(ci>0)?Infinity:RL(m)/(ci*1e-8)*1e9,ic=impCount(lam);return buildStructure(m,D,ic[0],ic[1]);}
+/* ------------------------------------------------------------------ renderer ------------------------------------------------------------------ */
+const V={ok:false,az:.62,el:.42,dist:110,tgt:new THREE.Vector3(0,14,0),zoom:1};
+let R3,scene,cam,root,uT={value:0},composer=null,bloom=null,WOOD={},ENV=null,HEMI=null,DL=null;
+try{R3=new THREE.WebGLRenderer({canvas:gl,antialias:true});scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(38,1,.5,3000);
+ R3.shadowMap.enabled=true;R3.shadowMap.type=THREE.PCFSoftShadowMap;
+ if(THREE.RoomEnvironment){const pm=new THREE.PMREMGenerator(R3);ENV=pm.fromScene(new THREE.RoomEnvironment(),.04).texture;pm.dispose();}
+ HEMI=new THREE.HemisphereLight(0xfffbf2,0x8a8170,.7);scene.add(HEMI);const dl=DL=new THREE.DirectionalLight(0xfff1dc,.9);dl.position.set(-62,70,18);dl.castShadow=true;dl.shadow.mapSize.set(2048,2048);
+ Object.assign(dl.shadow.camera,{left:-75,right:75,top:75,bottom:-75,near:5,far:240});dl.shadow.bias=-.0006;dl.shadow.normalBias=.02;scene.add(dl);
+ const rim=new THREE.DirectionalLight(0xb8d8ff,.22);rim.position.set(30,20,-40);scene.add(rim);
+ if(THREE.EffectComposer&&THREE.UnrealBloomPass&&R3.capabilities.isWebGL2&&THREE.WebGLMultisampleRenderTarget){const rt=new THREE.WebGLMultisampleRenderTarget(256,256,{format:THREE.RGBAFormat});rt.samples=4;composer=new THREE.EffectComposer(R3,rt);composer.addPass(new THREE.RenderPass(scene,cam));bloom=new THREE.UnrealBloomPass(new THREE.Vector2(256,256),.6,.4,1.0);composer.addPass(bloom);}
+ V.ok=true;}catch(e){V.ok=false;}
+/* ------------------------------------------------------------------ textures and the set, drawn entirely in code ------------------------------------------------------------------ */
+function ctex(w,h,draw,rep){const k='t'+draw.name+w+(rep||'');if(WOOD[k])return WOOD[k];const cv_=document.createElement('canvas');cv_.width=w;cv_.height=h;draw(cv_.getContext('2d'),w,h);
+ const t=new THREE.CanvasTexture(cv_);t.anisotropy=R3.capabilities.getMaxAnisotropy();if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;}return WOOD[k]=t;}
+let s_=11;const rnd=()=>(s_=(s_*16807)%2147483647)/2147483647;
+function noise(x,w,h,a){const im=x.getImageData(0,0,w,h),d=im.data;for(let i=0;i<d.length;i+=4){const n=(rnd()-.5)*a;d[i]+=n;d[i+1]+=n;d[i+2]+=n;}x.putImageData(im,0,0);}
+/* ------------------------------------------------------------------ the ethereal set: a sky of soft light, a floating island of frosted glass, motes of light ------------------------------------------------------------------ */
+const ns=o=>{o.userData.ns=1;return o;};
+let SKY=null,SETA=[];
+function gtex(key,w,h,draw){const k='g'+key;if(WOOD[k])return WOOD[k];const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);return WOOD[k]=new THREE.CanvasTexture(c);}
+function skyMesh(dark){const m=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:{uT,uDark:{value:dark?1:0}},
+ vertexShader:'varying vec3 vD;void main(){vD=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+ fragmentShader:`uniform float uT,uDark;varying vec3 vD;
+  float h(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453);}
+  float n3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
+  float fbm(vec3 p){float a=0.5,s=0.0;for(int i=0;i<4;i++){s+=a*n3(p);p*=2.03;a*=0.5;}return s;}
+  void main(){vec3 d=normalize(vD);float y=d.y,t=uT*0.015;vec3 top,hor,bot,c1,c2;
+   if(uDark>0.5){top=vec3(.03,.035,.10);hor=vec3(.17,.12,.30);bot=vec3(.025,.02,.07);c1=vec3(.08,.30,.40);c2=vec3(.36,.13,.36);}
+   else{top=vec3(.76,.81,.97);hor=vec3(1.0,.95,.97);bot=vec3(.84,.82,.94);c1=vec3(-.10,.02,.05);c2=vec3(.02,-.08,.0);}
+   vec3 col=y>0.0?mix(hor,top,pow(y,0.55)):mix(hor,bot,pow(-y,0.45));
+   float n=fbm(d*2.2+vec3(t,0.0,-t)),m=fbm(d*3.6-vec3(0.0,t*1.3,t));
+   col+=c1*smoothstep(0.45,0.85,n)*exp(-pow((y-0.18)/0.35,2.0))*1.2;
+   col+=c2*smoothstep(0.5,0.9,m)*exp(-pow((y-0.04)/0.5,2.0))*1.2;
+   if(uDark>0.5){vec3 q=d*240.0,id=floor(q);float r=h(id);if(r>0.986){float s=smoothstep(0.3,0.0,length(fract(q)-0.5));col+=vec3(.85,.9,1.0)*s*(0.6+0.4*sin(uT*1.7+r*80.0))*smoothstep(-0.05,0.2,y)*(r-0.986)*70.0;}}
+   gl_FragColor=vec4(col,1.0);
+#include <encodings_fragment>
+  }`});
+ const s=new THREE.Mesh(new THREE.SphereGeometry(1000,48,32),m);s.frustumCulled=false;s.renderOrder=-10;s.userData.ns=1;return s;}
+/* the island: a disc of frosted glass lit from inside, a glowing rim, a veil of light underneath */
+function islandMesh(dark,R){const g=new THREE.Group(),add=dark?THREE.AdditiveBlending:THREE.NormalBlending;
+ const glow=gtex('isl'+dark,512,512,(x,w,h)=>{const gr=x.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);gr.addColorStop(0,'#ffffff');gr.addColorStop(.55,'#8a86a8');gr.addColorStop(.92,'#36345a');gr.addColorStop(1,'#ffffff');x.fillStyle=gr;x.fillRect(0,0,w,h);});
+ const top=new THREE.Mesh(new THREE.CircleGeometry(R,160),new THREE.MeshPhysicalMaterial({color:dark?0x161a35:0xf3f0fb,roughness:dark?.22:.25,metalness:dark?.3:.15,clearcoat:.6,clearcoatRoughness:.12,envMap:ENV,envMapIntensity:dark?.8:.6,emissive:dark?0x6a5fd6:0xcabaf2,emissiveMap:glow,emissiveIntensity:dark?.1:.06}));
+ top.rotation.x=-Math.PI/2;g.add(top);
+ const edge=gtex('edge'+dark,8,256,(x,w,h)=>{const gr=x.createLinearGradient(0,0,0,h);gr.addColorStop(0,dark?'rgba(150,200,255,1)':'rgba(160,140,225,.9)');gr.addColorStop(.35,dark?'rgba(110,90,220,.45)':'rgba(200,185,240,.45)');gr.addColorStop(1,'rgba(120,100,220,0)');x.fillStyle=gr;x.fillRect(0,0,w,h);});
+ const side=ns(new THREE.Mesh(new THREE.CylinderGeometry(R,R*.97,5,160,1,true),new THREE.MeshBasicMaterial({map:edge,transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:add})));side.position.y=-2.5;g.add(side);
+ const veil=gtex('veil'+dark,8,256,(x,w,h)=>{const gr=x.createLinearGradient(0,h,0,0);gr.addColorStop(0,dark?'rgba(120,110,240,.5)':'rgba(190,175,240,.45)');gr.addColorStop(.6,dark?'rgba(60,150,210,.12)':'rgba(220,205,245,.12)');gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(0,0,w,h);});
+ const cone=ns(new THREE.Mesh(new THREE.ConeGeometry(R*.97,52,160,1,true),new THREE.MeshBasicMaterial({map:veil,transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:add})));cone.rotation.x=Math.PI;cone.position.y=-31;g.add(cone);
+ const rm=new THREE.MeshBasicMaterial({transparent:true,opacity:dark?1:.85});if(dark)rm.color.setRGB(.8,1.5,2.2);else rm.color.set(0xa898e0);
+ const rim=ns(new THREE.Mesh(new THREE.TorusGeometry(R+.15,.3,8,240),rm));rim.rotation.x=Math.PI/2;g.add(rim);
+ /* slow ripples of light crossing the glass */
+ for(let i=0;i<3;i++){const m=new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,blending:add,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});if(dark)m.color.setRGB(.6,.7,1.5);else m.color.set(0xb3a3e6);
+  const rp=ns(new THREE.Mesh(new THREE.RingGeometry(.97,1,128,1),m));rp.rotation.x=-Math.PI/2;rp.position.y=.03;g.add(rp);
+  SETA.push(t=>{const k=(t/14+i/3)%1,rad=6+k*(R-8);rp.scale.set(rad,rad,1);m.opacity=Math.sin(Math.PI*k)*(dark?.35:.5)*clamp((cam.position.distanceTo(V.tgt)-15)/40,0,1);});}/* they fade out in the close-ups */
+ /* two faint halos that sway slowly around the island */
+ for(const[r,tx,sp,op]of[[R+30,.12,.11,.16],[R+58,-.09,-.08,.1]]){const hm=new THREE.MeshBasicMaterial({transparent:true,opacity:op,depthWrite:false,blending:add});if(dark)hm.color.setRGB(.7,.8,1.6);else hm.color.set(0xb7a9e6);
+  const hl=ns(new THREE.Mesh(new THREE.TorusGeometry(r,.18,6,300),hm));hl.position.y=-6;g.add(hl);SETA.push(t=>{hl.rotation.x=Math.PI/2+tx*Math.cos(t*sp);hl.rotation.y=tx*Math.sin(t*sp);});}
+ /* a pool of light far below */
+ const pool=gtex('pool'+dark,256,256,(x,w,h)=>{const gr=x.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);gr.addColorStop(0,dark?'rgba(120,110,255,.55)':'rgba(190,170,240,.5)');gr.addColorStop(.5,dark?'rgba(60,140,200,.18)':'rgba(220,200,245,.22)');gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(0,0,w,h);});
+ const pl=ns(new THREE.Mesh(new THREE.PlaneGeometry(420,420),new THREE.MeshBasicMaterial({map:pool,transparent:true,depthWrite:false,blending:add})));pl.rotation.x=-Math.PI/2;pl.position.y=-90;g.add(pl);
+ /* a sea of clouds around the island, two layers drifting in opposite directions */
+ const cloud=gtex('cloud'+dark,1024,1024,(x,w,h)=>{x.clearRect(0,0,w,h);for(let i=0;i<150;i++){const a=rnd()*6.283,rr=.24+Math.pow(rnd(),.8)*.7,cx=w/2+Math.cos(a)*rr*w/2,cy=h/2+Math.sin(a)*rr*h/2,sz=20+(30+rnd()*90)*rr,al=(dark?.16:.24)*(1-Math.max(0,(rr-.6)/.4));
+  const gr=x.createRadialGradient(cx,cy,0,cx,cy,sz);gr.addColorStop(0,dark?'rgba(150,140,255,'+al+')':'rgba(255,255,255,'+Math.min(1,al*1.7)+')');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.beginPath();x.arc(cx,cy,sz,0,7);x.fill();}});
+ for(const[y,sp,op]of[[-9,.01,1],[-21,-.007,.8]]){const cl=ns(new THREE.Mesh(new THREE.RingGeometry(R-6,R+254,96,1),new THREE.MeshBasicMaterial({map:cloud,transparent:true,opacity:op,depthWrite:false,blending:add,side:THREE.DoubleSide})));cl.rotation.x=-Math.PI/2;cl.position.y=y;g.add(cl);SETA.push(t=>{cl.rotation.z=t*sp;});}
+ /* crystals floating in the distance */
+ const cm=new THREE.MeshPhysicalMaterial({color:dark?0x9fb4ff:0xffffff,roughness:.15,metalness:0,clearcoat:1,transparent:true,opacity:dark?.55:.7,envMap:ENV,envMapIntensity:1.2,emissive:dark?0x3a3290:0xd9ccff,emissiveIntensity:dark?.6:.25});
+ for(let i=0;i<9;i++){const a=i/9*6.283+.4,r=240+rnd()*200,cr=ns(new THREE.Mesh(new THREE.OctahedronGeometry(3+rnd()*5,0),cm)),y0=10+rnd()*130,ph=rnd()*6.3;cr.scale.y=1.8;cr.position.set(Math.cos(a)*r,y0,Math.sin(a)*r);g.add(cr);
+  SETA.push(t=>{cr.position.y=y0+Math.sin(t*.4+ph)*4;cr.rotation.y=t*.15+ph;});}
+ return g;}
+/* the reflections come from the same sky, with three soft lights */
+function etherEnv(dark){const k='env'+dark;if(WOOD[k])return WOOD[k];const sc=new THREE.Scene(),sk=skyMesh(dark);sk.scale.setScalar(.08);sc.add(sk);
+ const lm=new THREE.MeshBasicMaterial({side:THREE.DoubleSide});lm.color.setRGB(dark?1.3:1.5,dark?1.25:1.5,dark?1.6:1.5);
+ for(const[x,y,z,w,h]of[[0,55,0,28,28],[-10,45,-45,24,10]]){const p=new THREE.Mesh(new THREE.PlaneGeometry(w,h),lm);p.position.set(x,y,z);p.lookAt(0,0,0);sc.add(p);}
+ const pm=new THREE.PMREMGenerator(R3),t=pm.fromScene(sc,.03,.1,200).texture;pm.dispose();return WOOD[k]=t;}
+/* motes of light drifting slowly upward */
+function motes(dark){const N=520,pos=new Float32Array(N*3),seed=new Float32Array(N);
+ for(let i=0;i<N;i++){const a=rnd()*6.283,r=60+Math.pow(rnd(),.7)*360;pos[i*3]=Math.cos(a)*r;pos[i*3+1]=-90+rnd()*280;pos[i*3+2]=Math.sin(a)*r;seed[i]=rnd();}
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('seed',new THREE.BufferAttribute(seed,1));
+ const m=new THREE.ShaderMaterial({uniforms:{uT,uDark:{value:dark?1:0},uPR:{value:R3.getPixelRatio()}},transparent:true,depthWrite:false,blending:dark?THREE.AdditiveBlending:THREE.NormalBlending,
+  vertexShader:`attribute float seed;uniform float uT,uPR;varying float vA;varying vec3 vC;
+   void main(){vec3 p=position;float t=uT;p.y=mod(p.y+90.0+t*(1.2+seed*2.0),280.0)-90.0;p.x+=sin(t*.15+seed*40.0)*6.0;p.z+=cos(t*.13+seed*30.0)*6.0;
+    vec4 mv=modelViewMatrix*vec4(p,1.0);float d=-mv.z;gl_Position=projectionMatrix*mv;gl_PointSize=clamp((2.0+seed*3.0)*uPR*320.0/max(d,1.0),1.5,8.0*uPR);
+    vA=smoothstep(-90.0,-60.0,p.y)*(1.0-smoothstep(160.0,190.0,p.y))*smoothstep(15.0,45.0,d)*(0.55+0.45*sin(t*(0.6+seed)+seed*20.0));
+    vC=mix(vec3(.55,.85,1.0),vec3(1.0,.8,.95),fract(seed*7.0));}`,
+  fragmentShader:`uniform float uDark;varying float vA;varying vec3 vC;void main(){float r=length(gl_PointCoord-0.5);if(r>0.5)discard;float a=smoothstep(0.5,0.0,r);a*=a;
+   if(uDark>0.5)gl_FragColor=vec4(vC*1.3,a*vA);else gl_FragColor=vec4(mix(vC,vec3(.62,.5,.85),.6),a*vA*.6);}`});
+ const p=new THREE.Points(geo,m);p.frustumCulled=false;p.userData.ns=1;return p;}
+function etherSet(dark,big){SETA=[];const g=new THREE.Group();SKY=skyMesh(dark);g.add(SKY);g.add(islandMesh(dark,big?92:66));g.add(motes(dark));return g;}
+const glassMat=()=>new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:.04,transparent:true,opacity:.1,clearcoat:1,clearcoatRoughness:.05,envMap:ENV,envMapIntensity:.9,depthWrite:false});
+const metal=(color,rough,o)=>new THREE.MeshStandardMaterial(Object.assign({color,metalness:1,roughness:rough,envMap:ENV,envMapIntensity:1},o||{}));
+const uGain={value:1};/* brighter lines when the bloom pass (and its tone curve) is on */
+const lineShader=()=>new THREE.ShaderMaterial({uniforms:{uT,uGain,uNorm:{value:0},uDir:{value:1},uOn:{value:0},uOp:{value:1},uRep:{value:10},uC:{value:new THREE.Color(0xd6f06a)},uC2:{value:new THREE.Color(0x8fd6c4)}},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+ vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+ fragmentShader:`uniform float uT,uDir,uOn,uOp,uRep,uGain,uNorm;uniform vec3 uC,uC2;varying vec2 vUv;
+  void main(){float ph=fract(vUv.x*uRep-uT*uDir*0.55);float pulse=smoothstep(0.0,0.08,ph)*(1.0-smoothstep(0.08,0.5,ph));
+   vec3 col=mix(uC2*0.9,uC*(1.35+1.4*(uGain-1.0)),pulse)*uGain;float a=uOn*uOp*(0.55+0.45*pulse);gl_FragColor=uNorm>0.5?vec4(col,a*0.9):vec4(col*a,a);}`});
+/* ------------------------------------------------------------------ controls ------------------------------------------------------------------ */
+seg('mode');sel('mat');['trl','fol','vsp','cnt','bath'].forEach(check);
+slider('T',v=>nf(v,0)+' K');slider('E',v=>nf(v,1)+' V/m');slider('D',v=>DG[v]===Infinity?L('monocristallo','single crystal'):nf(DG[v],0)+' nm');
+slider('ci',v=>nf(v,1)+' %');slider('V',v=>nf(v,1)+' V');slider('Lw',v=>nf(v,1)+' m');slider('dw',v=>nf(v,2)+' mm');
+const mtx=new THREE.Matrix4(),qt=new THREE.Quaternion(),one=new THREE.Vector3(1,1,1),pv=new THREE.Vector3();
+/* value with the right SI prefix: 3.9e-8 m → "39 nm" */
+function si(x,u,d=2){if(!isFinite(x))return '–';const a=Math.abs(x);if(a===0)return nf(0,0)+' '+u;const P_=[[1e9,'G'],[1e6,'M'],[1e3,'k'],[1,''],[1e-3,'m'],[1e-6,'μ'],[1e-9,'n'],[1e-12,'p'],[1e-15,'f']];
+ for(const[k,p]of P_)if(a>=k*.9995){const v=x/k;return nf(v,Math.abs(v)>=100?0:Math.abs(v)>=10?Math.max(0,d-1):d)+' '+p+u;}return nf(x/1e-15,d+1)+' f'+u;}
+/* ------------------------------------------------------------------ parts drawn like a diagram in space ------------------------------------------------------------------ */
+const WH=6.5;let WMAT=null;
+function wireMat(){return LIGHT?new THREE.MeshStandardMaterial({color:0x4a4670,roughness:.35,metalness:.3,envMap:ENV,envMapIntensity:.7})
+ :new THREE.MeshStandardMaterial({color:0xd4d2ff,roughness:.3,metalness:.25,envMap:ENV,envMapIntensity:.8,emissive:0x5c54d0,emissiveIntensity:.4});}
+const partMat=()=>new THREE.MeshStandardMaterial({color:LIGHT?0x2e2a4a:0xf2f0ff,roughness:.28,metalness:.35,envMap:ENV,envMapIntensity:.8});
+function segs(pts,mat,r){const g=new THREE.Group(),up=new THREE.Vector3(0,1,0),a=new THREE.Vector3(),b=new THREE.Vector3();r=r||.17;
+ for(let i=0;i<pts.length-1;i++){a.set(...pts[i]);b.set(...pts[i+1]);const l=a.distanceTo(b);if(l<1e-4)continue;
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,l,12,1,true),mat);m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(up,b.sub(a).normalize());g.add(m);}
+ for(const p of pts){const s=new THREE.Mesh(new THREE.SphereGeometry(r,12,8),mat);s.position.set(...p);g.add(s);}
+ return g;}
+/* ------------------------------------------------------------------ the crystal view, drawn ------------------------------------------------------------------ */
+let MICRO=null,IONS=null,IONB=null,IONC=null,IONK=null,IGRID=null,ELS=null,FOLM=null,FLD=null,SECT=null,needMicro=false,lastMicro=0,PAUSE=false,simT=0;
+const FL=[],KACT=new Set(),FPR={a:new Float32Array(2000),n:0,h:0},TR={k:12,head:-1,n:0,buf:null,acc:0},FO={x:new Float32Array(720),z:new Float32Array(720),head:-1,n:0};
+let EVR=60,evN=0,VDM=0;
+const hex=v=>'#'+v.toString(16).padStart(6,'0');
+const IMPC=0x9d7cf0,NIC=0xaab3bf;
+/* each ion: the colour of the metal, tinted by the orientation of its grain; foreign atoms violet, the nickel of the alloy grey */
+function baseColor(m,o,out){if(o.t===1)return out.set(MET[m].alloy?NIC:IMPC);out.set(MET[m].col);if(MS.ng>1){const g=new THREE.Color().setHSL(MS.seeds[o.g].h,.7,.6);out.lerp(g,.38);}return out;}
+/* the grains as polygons: every image of every seed, clipped by the bisectors with all the others; the edges cut by a bisector are grain boundaries */
+function clipPoly(P_,nx,nz,cc){const o=[],n=P_.length;for(let i=0;i<n;i++){const p=P_[i],q=P_[(i+1)%n],dp=nx*p[0]+nz*p[1]-cc,dq=nx*q[0]+nz*q[1]-cc;
+ if(dp<=0){o.push(p);if(dq>0){const t=dp/(dp-dq);o.push([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t,1]);}}
+ else if(dq<=0){const t=dp/(dp-dq);o.push([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t,p[2]]);}}return o;}
+function grainPolys(){const S=MS.seeds,pts=[],R=2.2*MS.deff+2,out=[];for(let k=0;k<MS.ng;k++)for(const ox of[-MW,0,MW])for(const oz of[-MD,0,MD])pts.push([S[k].x+ox,S[k].z+oz,k]);
+ for(let a=0;a<pts.length;a++){const A=pts[a];if(Math.hypot(Math.max(0,Math.abs(A[0])-HX),Math.max(0,Math.abs(A[1])-HZ))>R)continue;
+  let poly=[[-HX,-HZ,-1],[HX,-HZ,-1],[HX,HZ,-1],[-HX,HZ,-1]];
+  for(let b=0;b<pts.length&&poly.length>2;b++){if(b===a)continue;const B=pts[b];if(Math.hypot(B[0]-A[0],B[1]-A[1])>2*R)continue;
+   poly=clipPoly(poly,B[0]-A[0],B[1]-A[1],(B[0]*B[0]+B[1]*B[1]-A[0]*A[0]-A[1]*A[1])/2);}
+  if(poly.length>2)out.push({k:A[2],poly});}
+ return out;}
+function nearestIon(x,z,type){const ci=clamp((x+HX)/3.2|0,0,24),cj=clamp((z+HZ)/3.2|0,0,13);let b=-1,bd=1e9;
+ for(let j=Math.max(0,cj-1);j<=Math.min(13,cj+1);j++)for(let i=Math.max(0,ci-1);i<=Math.min(24,ci+1);i++)for(const k of IGRID[j*25+i]){const o=MS.ions[k];if(type>=0&&o.t!==type)continue;const d=(o.x-x)**2+(o.z-z)**2;if(d<bd){bd=d;b=k;}}return b;}
+function curStruct(){const m=+P.mat,mo=P.mode;return{m,D:mo==='gra'?DG[P.D]:Infinity,ci:mo==='gra'&&!MET[m].alloy?P.ci:0};}
+function buildMicro(){if(!V.ok||!MICRO)return;lastMicro=performance.now();needMicro=false;
+ const s=curStruct(),m=s.m,M=MET[m],dark=!LIGHT;
+ while(MICRO.children.length){const o=MICRO.children[0];MICRO.remove(o);o.traverse(q=>{if(q.geometry)q.geometry.dispose();});}
+ MS=structFor(m,s.D,s.ci);
+ const vF=M.vF*1e9*TSC,ne=Math.round(260*M.n/MET[1].n);
+ if(!EL||EL.n!==ne||EL.vF!==vF){EL=initElectrons(ne,vF);EL.vF=vF;FO.n=0;
+  /* as if they had been moving for ever: the distance since the last collision is random too, otherwise the first paths counted would be too short */
+  const lam=curCond().lam*1e9;for(let i=0;i<ne;i++)EL.fp[i]=-lam*Math.log(1-Math.random());}
+ else for(let i=0;i<EL.n;i++){EL.g[i]=MS.gm[gidx(EL.x[i],EL.z[i])];EL.li[i]=-1;}
+ TR.buf=new Float32Array(ne*TR.k*2);TR.n=0;TR.head=-1;FL.length=0;KACT.clear();
+ /* the ions, in two layers above and below the plane where the electrons are drawn */
+ const ions=MS.ions,ni=ions.length,cA=new THREE.Color();
+ /* in the light theme a shiny metal would only mirror the white room: less metal, so that the colours show */
+ const im=dark?new THREE.MeshStandardMaterial({color:0xffffff,metalness:.5,roughness:.3,envMap:ENV,envMapIntensity:1.1,emissive:0x555555})
+  :new THREE.MeshStandardMaterial({color:0xffffff,metalness:.12,roughness:.42,envMap:ENV,envMapIntensity:.55,emissive:0x000000});
+ im.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('vec3 totalEmissiveRadiance = emissive;','vec3 totalEmissiveRadiance = emissive * vColor;');};
+ IONS=new THREE.InstancedMesh(new THREE.SphereGeometry(.6,18,14),im,ni);IONS.frustumCulled=false;
+ IONB=new Float32Array(ni*9);IONC=new Float32Array(ni*3);IONK=new Float32Array(ni).fill(-9);IGRID=[];for(let i=0;i<350;i++)IGRID.push([]);
+ for(let i=0;i<ni;i++){const o=ions[i];baseColor(m,o,cA);if(!dark)cA.offsetHSL(0,.12,-.12);IONC[i*3]=cA.r;IONC[i*3+1]=cA.g;IONC[i*3+2]=cA.b;IONS.setColorAt(i,cA);
+  IONB[i*9]=o.x;IONB[i*9+1]=o.y;IONB[i*9+2]=o.z;for(let j=3;j<6;j++)IONB[i*9+j]=Math.random()*6.283;for(let j=6;j<9;j++)IONB[i*9+j]=1.4+Math.random()*1.5;
+  const sc=o.t?1.12:1;mtx.makeScale(sc,sc,sc).setPosition(o.x,o.y,o.z);IONS.setMatrixAt(i,mtx);IGRID[clamp((o.z+HZ)/3.2|0,0,13)*25+clamp((o.x+HX)/3.2|0,0,24)].push(i);}
+ MICRO.add(IONS);
+ /* the zone around each foreign atom where it deflects the electrons */
+ if(MS.imp.length){const tex=gtex('halo'+LIGHT,128,128,(x,w,h)=>{const g=x.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2),c0=LIGHT?'110,70,210':'190,150,255';g.addColorStop(0,'rgba('+c0+',0)');g.addColorStop(.62,'rgba('+c0+','+(LIGHT?.2:.16)+')');g.addColorStop(.9,'rgba('+c0+','+(LIGHT?.75:.7)+')');g.addColorStop(1,'rgba('+c0+',0)');x.fillStyle=g;x.fillRect(0,0,w,h);});
+  const hg=new THREE.PlaneGeometry(IMPB*2.1,IMPB*2.1);hg.rotateX(-Math.PI/2);
+  const hs=new THREE.InstancedMesh(hg,new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:dark?THREE.AdditiveBlending:THREE.NormalBlending}),MS.imp.length);
+  MS.impPos.forEach((p,k)=>{mtx.makeTranslation(p[0],0,p[1]);hs.setMatrixAt(k,mtx);});hs.userData.ns=1;hs.renderOrder=2;MICRO.add(hs);}
+ /* the floor of the slice, coloured grain by grain, and the grain boundaries as glowing walls */
+ const fl=[],fc=[],cB=new THREE.Color(),tri=(a,b,q,col)=>{fl.push(a[0],-2.25,a[1],b[0],-2.25,b[1],q[0],-2.25,q[1]);for(let j=0;j<3;j++)fc.push(col.r,col.g,col.b);};
+ if(MS.ng>1){const ed=new Map();
+  for(const{k,poly}of grainPolys()){cB.setHSL(MS.seeds[k].h,.65,LIGHT?.6:.55);for(let i=1;i<poly.length-1;i++)tri(poly[0],poly[i],poly[i+1],cB);
+   for(let i=0;i<poly.length;i++)if(poly[i][2]===1){const a=poly[i],b=poly[(i+1)%poly.length],ka=a[0].toFixed(2)+','+a[1].toFixed(2),kb=b[0].toFixed(2)+','+b[1].toFixed(2);if(ka!==kb)ed.set(ka<kb?ka+'|'+kb:kb+'|'+ka,[a[0],a[1],b[0],b[1]]);}}
+  const wv=[],lv=[];for(const[x1,z1,x2,z2]of ed.values()){wv.push(x1,-2.2,z1,x2,-2.2,z2,x2,2.2,z2,x1,-2.2,z1,x2,2.2,z2,x1,2.2,z1);lv.push(x1,2.2,z1,x2,2.2,z2,x1,-2.2,z1,x2,-2.2,z2);}
+  const wg=new THREE.BufferGeometry();wg.setAttribute('position',new THREE.Float32BufferAttribute(wv,3));
+  const wm=new THREE.MeshBasicMaterial({transparent:true,opacity:dark?.3:.32,side:THREE.DoubleSide,depthWrite:false,blending:dark?THREE.AdditiveBlending:THREE.NormalBlending});if(dark)wm.color.setRGB(.45,1.2,1.5);else wm.color.set(0x2f9c84);
+  const walls=new THREE.Mesh(wg,wm);walls.userData.ns=1;walls.renderOrder=3;MICRO.add(walls);
+  const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(lv,3));const lines=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:dark?0xa6f4ff:0x1f7a68,transparent:true,opacity:.9}));lines.userData.ns=1;MICRO.add(lines);
+  MS.edges=[...ed.values()];}
+ else{cB.set(M.col).lerp(new THREE.Color(dark?0x8a86c8:0xffffff),.35);tri([-HX,-HZ],[HX,-HZ],[HX,HZ],cB);tri([-HX,-HZ],[HX,HZ],[-HX,HZ],cB);MS.edges=[];}
+ const fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.Float32BufferAttribute(fl,3));fg.setAttribute('color',new THREE.Float32BufferAttribute(fc,3));
+ const floor=new THREE.Mesh(fg,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:dark?.2:.3,side:THREE.DoubleSide,depthWrite:false}));floor.userData.ns=1;floor.renderOrder=1;MICRO.add(floor);
+ const frame=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(MW,4.5,MD)),new THREE.LineBasicMaterial({color:dark?0xdcd8ff:0x6a6690,transparent:true,opacity:dark?.45:.6}));frame.userData.ns=1;MICRO.add(frame);
+ /* the electrons, and the one we follow */
+ const em=new THREE.MeshBasicMaterial();if(dark)em.color.setRGB(.5,1.1,2.6);else em.color.set(0x1d5fd6);
+ ELS=new THREE.InstancedMesh(new THREE.SphereGeometry(.5,14,10),em,ne);ELS.frustumCulled=false;ELS.userData.ns=1;MICRO.add(ELS);
+ const fm=new THREE.MeshBasicMaterial();if(dark)fm.color.setRGB(2.6,2,.45);else fm.color.set(0xd08a00);
+ FOLM=new THREE.Mesh(new THREE.SphereGeometry(.7,16,12),fm);FOLM.userData.ns=1;MICRO.add(FOLM);
+ /* the field in the wire: straight lines, from the end at the higher potential to the other */
+ FLD=new THREE.Group();for(const z of[-14,0,14]){const mat=lineShader();if(!dark){mat.blending=THREE.NormalBlending;mat.uniforms.uNorm.value=1;}
+  mat.uniforms.uC.value.set(dark?0xa6d63a:0x6f9a10);mat.uniforms.uC2.value.set(dark?0x2f9c84:0x2f7f6c);mat.uniforms.uRep.value=(MW+6)/9;
+  const t=new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(new THREE.Vector3(HX+3,3.5,z),new THREE.Vector3(-HX-3,3.5,z)),8,.13,8,false),mat);t.userData.ns=1;FLD.add(t);
+  const cn=new THREE.Mesh(new THREE.ConeGeometry(.5,1.5,14),new THREE.MeshBasicMaterial({color:dark?0x9fd22e:0x5f7d0e}));cn.position.set(-HX-3.6,3.5,z);cn.rotation.z=Math.PI/2;cn.userData.ns=1;FLD.add(cn);}
+ MICRO.add(FLD);
+ /* the cross-section where the electrons are counted */
+ SECT=new THREE.Group();const sp=new THREE.Mesh(new THREE.PlaneGeometry(MD,4.5),new THREE.MeshBasicMaterial({color:dark?0xe9cf78:0xb08a1a,transparent:true,opacity:dark?.1:.13,side:THREE.DoubleSide,depthWrite:false}));sp.rotation.y=Math.PI/2;sp.userData.ns=1;SECT.add(sp);
+ const se=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(MD,4.5)),new THREE.LineBasicMaterial({color:dark?0xe9cf78:0x9a7410,transparent:true,opacity:.75}));se.rotation.y=Math.PI/2;se.userData.ns=1;SECT.add(se);MICRO.add(SECT);
+ shadows(MICRO);}
+/* a collision: counted, and now and then shown as a flash; the ion that was hit lights up */
+function onEv(i,k,x,z){evN++;FPR.a[FPR.h]=EL.fp[i];FPR.h=(FPR.h+1)%FPR.a.length;FPR.n=Math.min(FPR.a.length,FPR.n+1);
+ if(Math.random()<Math.min(1,70/Math.max(1,EVR))){FL.push({x,z,t:simT,k});if(FL.length>400)FL.shift();
+  if(k!==2){const j=nearestIon(x,z,k===0?-1:1);if(j>=0){IONK[j]=simT;KACT.add(j);}}}}
+const HOTC=new THREE.Color();
+function updateMicro(sdt,K,SP){if(!IONS||!EL)return;const ni=MS.ions.length,A=.24*Math.sqrt(K.T/293),t=simT;
+ /* the ions vibrate around their places: more at higher temperature */
+ if(sdt>0||KACT.size){for(let i=0;i<ni;i++){const b=i*9,ag=t-IONK[i],f=ag<.35?1-ag/.35:0,sc=(MS.ions[i].t?1.12:1)*(1+.3*f);
+   mtx.makeScale(sc,sc,sc).setPosition(IONB[b]+A*Math.sin(IONB[b+6]*t+IONB[b+3]),IONB[b+1]+A*.6*Math.sin(IONB[b+7]*t+IONB[b+4]),IONB[b+2]+A*Math.sin(IONB[b+8]*t+IONB[b+5]));IONS.setMatrixAt(i,mtx);}
+  IONS.instanceMatrix.needsUpdate=true;}
+ if(KACT.size){HOTC.set(LIGHT?0xff7a2a:0xffb060);if(!LIGHT)HOTC.multiplyScalar(1.4);const cA=new THREE.Color();
+  for(const i of KACT){const ag=t-IONK[i],f=ag<.35?1-ag/.35:0;cA.setRGB(IONC[i*3],IONC[i*3+1],IONC[i*3+2]).lerp(HOTC,f*.75);IONS.setColorAt(i,cA);if(f<=0)KACT.delete(i);}
+  IONS.instanceColor.needsUpdate=true;}
+ /* the electrons: they shrink to nothing at the edges, where they wrap round to the other side */
+ for(let i=0;i<EL.n;i++){const x=EL.x[i],z=EL.z[i],s=clamp(Math.min(HX-Math.abs(x),HZ-Math.abs(z))/1.2,0,1);mtx.makeScale(s,s,s).setPosition(x,0,z);ELS.setMatrixAt(i,mtx);}
+ ELS.instanceMatrix.needsUpdate=true;FOLM.visible=P.fol;FOLM.position.set(EL.x[0],0,EL.z[0]);
+ FLD.visible=K.E>0;for(const o of FLD.children)if(o.material.uniforms){o.material.uniforms.uOn.value=1;o.material.uniforms.uOp.value=clamp(.35+K.E/4,.35,1);}
+ SECT.visible=P.cnt&&P.mode!=='ohm';
+ if(sdt>0){TR.acc+=sdt;if(TR.acc>=.06){TR.acc=0;TR.head=(TR.head+1)%TR.k;TR.n=Math.min(TR.k,TR.n+1);const b=TR.buf,k=TR.k;for(let i=0;i<EL.n;i++){b[(i*k+TR.head)*2]=EL.x[i];b[(i*k+TR.head)*2+1]=EL.z[i];}}
+  FO.head=(FO.head+1)%720;FO.x[FO.head]=EL.x[0];FO.z[FO.head]=EL.z[0];FO.n=Math.min(720,FO.n+1);
+  let s=0;for(let i=0;i<EL.n;i++)s+=EL.vx[i];VDM+=(s/EL.n/SP.vF-VDM)*Math.min(1,sdt/2.5);
+  EVR+=(evN/sdt-EVR)*Math.min(1,sdt*2);}
+ evN=0;}
+/* ------------------------------------------------------------------ the circuit of the last experiment ------------------------------------------------------------------ */
+/* the wire under test at the back, with the lens above it; the voltmeter in the middle; the supply and the ammeter in front */
+const SPX=28,SPZ=-14,BX=40,FZ=20,VZ=3,AMX=-16,GX=14,MR=4.6,GPX=GX+1.1,GNX=GX-1.1,HCV=60;/* HCV: heat given to the air, W per m² of wire and per kelvin */
+let AMM=null,VMM=null,SPEC=null,BATH=null,WIRES={},dots=null;
+const OH={T:293,I:0,R:1,fs:1,meas:[],ang:[0,0]};
+const FSL=[.01,.02,.05,.1,.2,.5,1,2,5,10,20,50];
+/* three significant figures */
+const sig3=x=>nf(x,Math.abs(x)<1?3:Math.abs(x)<10?2:Math.abs(x)<100?1:0);
+function wireR(T){return rhoParts(+P.mat,T,0,Infinity).tot*P.Lw/(Math.PI*(P.dw*1e-3)**2/4);}
+function fsUpdate(){const im=12/wireR(293)*1.02;OH.fs=FSL.find(v=>v>=im)||50;if(AMM)AMM.fs=OH.fs;}
+/* the wire heats up with the power V·I and gives the heat to the air; in the bath it stays at 20 °C */
+function stepOhm(dt){OH.R=wireR(OH.T);OH.I=P.V/OH.R;if(dt<=0)return;
+ if(P.bath)OH.T+=(293-OH.T)*Math.min(1,dt*4);
+ else{const h=HCV*Math.PI*P.dw*1e-3*P.Lw,Teq=Math.min(950,293+P.V*OH.I/h);OH.T+=(Teq-OH.T)*Math.min(1,dt/1.5);}}
+function regWire(name,pts){const sl=[];let tl=0;for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],l=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]);sl.push(l);tl+=l;}WIRES[name]={pts,sl,L:tl,off:0};}
+function moveDots(dt){if(!dots)return;const f=clamp(OH.I/OH.fs,0,1.2),on=clamp(f*6,0,1),sp=2.4;let n=0;qt.identity();one.set(on,on,on);
+ for(const k in WIRES){const w=WIRES[k];w.off=(w.off+(1.5+9*f)*dt)%sp;if(on<.02)continue;
+  for(let s=w.off;s<w.L&&n<900;s+=sp){let a=s,i=0;while(i<w.sl.length-1&&a>w.sl[i]){a-=w.sl[i];i++;}const A=w.pts[i],B=w.pts[i+1],t=a/(w.sl[i]||1);
+   pv.set(A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t,A[2]+(B[2]-A[2])*t);mtx.compose(pv,qt,one);dots.setMatrixAt(n++,mtx);}}
+ dots.count=n;dots.instanceMatrix.needsUpdate=true;one.set(1,1,1);}
+/* a meter drawn as its symbol: a disc in the wire, with a scale from zero and a needle */
+function meterMesh(x,z,kind){const g=new THREE.Group(),fr=MR-.25,piv=(330-256)/256*fr,nl=190/256*fr;
+ const body=new THREE.Mesh(new THREE.CylinderGeometry(MR,MR,.8,64),new THREE.MeshPhysicalMaterial({color:LIGHT?0xf4f2fa:0x232745,roughness:.3,clearcoat:.6,envMap:ENV,envMapIntensity:.6}));body.rotation.x=Math.PI/2;body.position.set(x,WH,z-.1);g.add(body);
+ const rim=new THREE.Mesh(new THREE.TorusGeometry(MR,.17,10,96),WMAT);rim.position.set(x,WH,z+.3);g.add(rim);
+ const cv_=document.createElement('canvas');cv_.width=cv_.height=512;const ctx=cv_.getContext('2d'),tex=new THREE.CanvasTexture(cv_);
+ const face=new THREE.Mesh(new THREE.CircleGeometry(fr,64),new THREE.MeshBasicMaterial({map:tex}));face.position.set(x,WH,z+.31);g.add(face);
+ const nd=new THREE.Group();nd.position.set(x,WH-piv,z+.36);const nm=new THREE.Mesh(new THREE.BoxGeometry(.11,nl,.04),new THREE.MeshBasicMaterial({color:0xc53a2b}));nm.position.y=nl/2;nd.add(nm);g.add(nd);
+ const hub=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.2,16),new THREE.MeshStandardMaterial({color:0x2b2a24,roughness:.4}));hub.rotation.x=Math.PI/2;hub.position.set(x,WH-piv,z+.4);g.add(hub);
+ const gls=new THREE.Mesh(new THREE.CircleGeometry(fr,64),glassMat());gls.position.set(x,WH,z+.5);gls.userData.glass=1;gls.renderOrder=2;g.add(gls);
+ return{g,ctx,tex,nd,kind,fs:1,key:''};}
+function drawMeter(mt){const key=mt.fs+LANG;if(key===mt.key)return;mt.key=key;const x=mt.ctx,cx=256,cy=330,R1=202;
+ x.clearRect(0,0,512,512);x.fillStyle='#f4f2ea';x.beginPath();x.arc(256,256,256,0,7);x.fill();
+ x.strokeStyle=x.fillStyle='#2b2a24';x.lineCap='round';x.textAlign='center';x.textBaseline='middle';
+ for(let i=0;i<=20;i++){const a=-Math.PI/4+i/20*Math.PI/2,r1=i%5?R1-16:R1-30;x.lineWidth=i%5?3:5;x.beginPath();x.moveTo(cx+Math.sin(a)*r1,cy-Math.cos(a)*r1);x.lineTo(cx+Math.sin(a)*R1,cy-Math.cos(a)*R1);x.stroke();}
+ x.lineWidth=3;x.beginPath();x.arc(cx,cy,R1,-Math.PI*.75,-Math.PI*.25);x.stroke();
+ const u=mt.kind==='V'?[mt.fs,'V']:mt.fs<1?[mt.fs*1e3,'mA']:[mt.fs,'A'];x.font='bold 32px system-ui';
+ for(const f of[0,.5,1]){const a=-Math.PI/4+f*Math.PI/2,v=f*u[0];x.fillText(nf(v,v%1?1:0),cx+Math.sin(a)*(R1-58),cy-Math.cos(a)*(R1-58));}
+ x.font='bold 58px system-ui';x.fillText(mt.kind,cx,cy+80);x.font='28px system-ui';x.fillText(u[1],cx,cy+128);mt.tex.needsUpdate=true;}
+function buildCircuit(){const dark=!LIGHT;WMAT=wireMat();WIRES={};
+ /* the supply, drawn as the symbol of a cell: the long thin plate is the + pole, the short thick one the − pole */
+ const mk=c_=>{const m=new THREE.MeshStandardMaterial({color:c_,roughness:.32,metalness:.2,envMap:ENV,envMapIntensity:.7});if(dark){m.emissive.set(c_);m.emissiveIntensity=.3;}return m;};
+ const gp=new THREE.Mesh(new THREE.BoxGeometry(.36,10,6),mk(0xe0533f));gp.position.set(GPX,WH,FZ);root.add(gp);
+ const gn=new THREE.Mesh(new THREE.BoxGeometry(1.1,5,6),mk(0x3f6fe0));gn.position.set(GNX,WH,FZ);root.add(gn);gp.userData.ns=gn.userData.ns=1;
+ /* the wires, listed in the direction the electrons move: out of the − pole, through the ammeter and the wire under test, into the + pole */
+ const gN=[GNX-.55,WH,FZ],gP=[GPX+.18,WH,FZ],sL=[-SPX,WH,SPZ],sR=[SPX,WH,SPZ];
+ for(const[k,p]of[['w1',[gN,[AMX+MR,WH,FZ]]],['w2',[[AMX-MR,WH,FZ],[-BX,WH,FZ],[-BX,WH,SPZ],sL]],['w3',[sR,[BX,WH,SPZ],[BX,WH,FZ],gP]]]){root.add(segs(p,WMAT));regWire(k,p);}
+ regWire('sp',[sL,sR]);
+ /* the voltmeter's wires are thin: almost no current flows in them */
+ root.add(segs([sL,[-SPX,WH,VZ],[-MR,WH,VZ]],WMAT,.11));root.add(segs([[MR,WH,VZ],[SPX,WH,VZ],sR],WMAT,.11));
+ /* the wire under test, see-through so that the electrons inside it show */
+ SPEC=new THREE.Mesh(new THREE.CylinderGeometry(.62,.62,2*SPX,28,1,true),new THREE.MeshPhysicalMaterial({color:MET[+P.mat].wcol||MET[+P.mat].col,metalness:.55,roughness:.28,clearcoat:.5,envMap:ENV,envMapIntensity:1,transparent:true,opacity:.6,depthWrite:false,side:THREE.DoubleSide}));
+ SPEC.rotation.z=Math.PI/2;SPEC.position.set(0,WH,SPZ);SPEC.renderOrder=3;SPEC.userData.glass=1;root.add(SPEC);
+ for(const p of[sL,sR]){const t=new THREE.Mesh(new THREE.SphereGeometry(.95,18,12),partMat());t.position.set(...p);root.add(t);}
+ /* the thermostatic bath: a trough of clear liquid around the wire */
+ BATH=new THREE.Mesh(new THREE.BoxGeometry(2*SPX+5,4.2,6),new THREE.MeshPhysicalMaterial({color:dark?0x6fb8ff:0x7cc4f5,roughness:.1,transparent:true,opacity:dark?.16:.24,clearcoat:1,envMap:ENV,depthWrite:false}));
+ BATH.position.set(0,WH-.3,SPZ);BATH.userData.glass=1;BATH.renderOrder=2;root.add(BATH);
+ BATH.add(new THREE.LineSegments(new THREE.EdgesGeometry(BATH.geometry),new THREE.LineBasicMaterial({color:dark?0x9fd8ff:0x3f86c0,transparent:true,opacity:.55})));
+ AMM=meterMesh(AMX,FZ,'A');VMM=meterMesh(0,VZ,'V');VMM.fs=12;root.add(AMM.g,VMM.g);fsUpdate();drawMeter(AMM);drawMeter(VMM);
+ const dm=new THREE.MeshBasicMaterial();if(dark)dm.color.setRGB(.6,1.25,2.6);else dm.color.set(0x1d5fd6);
+ dots=new THREE.InstancedMesh(new THREE.SphereGeometry(.31,10,8),dm,900);dots.count=0;dots.frustumCulled=false;dots.userData.ns=1;root.add(dots);
+ /* the lens: a ring on the wire, and the lines that join it to the magnified view */
+ const lc=dark?0xffe9a0:0xa07a10,ring=new THREE.Mesh(new THREE.TorusGeometry(1.75,.13,10,48),new THREE.MeshBasicMaterial({color:lc}));ring.rotation.y=Math.PI/2;ring.position.set(0,WH,SPZ);ring.userData.ns=1;root.add(ring);
+ MICRO.updateMatrixWorld(true);const lv=[];
+ for(const[cx,cz,th]of[[-HX,-HZ,-.9],[HX,-HZ,-.9],[HX,HZ,.9],[-HX,HZ,.9]]){const w=MICRO.localToWorld(new THREE.Vector3(cx,-2.3,cz));lv.push(0,WH+1.75*Math.cos(th),SPZ+1.75*Math.sin(th),w.x,w.y,w.z);}
+ const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(lv,3));const ll=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:lc,transparent:true,opacity:.42}));ll.userData.ns=1;root.add(ll);}
+function updateCircuit(dt,sdt){if(!AMM)return;OH.ang[0]+=(clamp(OH.I/OH.fs,-.03,1.06)-OH.ang[0])*Math.min(1,dt*8);OH.ang[1]+=(clamp(P.V/12,-.03,1.06)-OH.ang[1])*Math.min(1,dt*8);
+ AMM.nd.rotation.z=Math.PI/4-OH.ang[0]*Math.PI/2;VMM.nd.rotation.z=Math.PI/4-OH.ang[1]*Math.PI/2;drawMeter(AMM);drawMeter(VMM);BATH.visible=P.bath;
+ /* a hot wire glows: dull red, then orange */
+ const g=clamp((OH.T-620)/330,0,1);SPEC.material.emissive.setRGB(g,g*g*.35,g*g*g*.08);SPEC.material.emissiveIntensity=LIGHT?1:1.6;moveDots(sdt);}
+/* ------------------------------------------------------------------ building the scene ------------------------------------------------------------------ */
+function clear(){if(!root)return;scene.remove(root);root.traverse(o=>{if(o.geometry)o.geometry.dispose();});}
+function shadows(g){g.traverse(o=>{if(!o.isMesh)return;const mt=o.material;if(o.userData.ns||mt.isShaderMaterial||mt.isMeshBasicMaterial||o.userData.glass)return;o.castShadow=true;if(!mt.transparent)o.receiveShadow=true;});}
+let builtLang='';
+function build(){if(!V.ok)return;clear();builtLang=LANG;ENV=etherEnv(!LIGHT);if(bloom)bloom.enabled=!LIGHT;uGain.value=LIGHT?1:1.08;root=new THREE.Group();scene.add(root);const dark=!LIGHT,m=P.mode;
+ scene.background=new THREE.Color(dark?0x0d0b1f:0xf3eef8);scene.fog=new THREE.FogExp2(dark?0x1e1838:0xf4eef8,.0011);R3.toneMapping=dark?THREE.NoToneMapping:THREE.ACESFilmicToneMapping;R3.toneMappingExposure=1.25;
+ if(dark){HEMI.intensity=.55;HEMI.color.set(0xc9c4ff);HEMI.groundColor.set(0x2a2350);DL.intensity=.55;DL.color.set(0xeae6ff);}else{HEMI.intensity=.7;HEMI.color.set(0xffffff);HEMI.groundColor.set(0xd6cdee);DL.intensity=.65;DL.color.set(0xfff8f2);}
+ root.add(etherSet(dark,false));
+ MICRO=new THREE.Group();root.add(MICRO);
+ if(m==='ohm'){MICRO.position.set(0,30,-24);MICRO.rotation.set(.9,0,0);MICRO.scale.setScalar(.46);}else{MICRO.position.set(0,10,0);MICRO.rotation.set(0,0,0);MICRO.scale.setScalar(1);}
+ AMM=VMM=SPEC=BATH=dots=null;WIRES={};
+ shadows(root);buildMicro();if(m==='ohm'){buildCircuit();shadows(root);}}
+/* ------------------------------------------------------------------ controls ------------------------------------------------------------------ */
+const MODEV={ter:[0,8.5,3,90,.1,.74],der:[0,8.5,3,90,.1,.74],gra:[0,8.5,2,90,.1,.88],ohm:[0,17,-6,112,.12,.52]};
+const show=(id,on)=>$(id).classList.toggle('hidden',!on);
+function uiMode(){const m=P.mode,al=!!MET[+P.mat].alloy;show('#s_T',m==='ter'||m==='gra');show('#s_E',m==='der'||m==='gra');show('#s_D',m==='gra');show('#s_ci',m==='gra'&&!al);
+ show('#g_ohm',m==='ohm');show('#g_tab',m==='ohm');show('#c_cnt',m!=='ohm');show('#c_vsp',m!=='ohm');show('#rst',m!=='ohm');}
+function resetCounts(){CNT.r=CNT.l=0;CNT.t=simT;}
+function onParam(id){if(id==='mode'){const m=P.mode;uiMode();
+  if(m==='ter')setS('T',293);if(m==='der')setS('E',2);if(m==='gra'){setS('T',293);setS('E',2);setS('D',3);setS('ci',0);}
+  if(m==='ohm'){setS('V',6);setS('Lw',5);setS('dw',.1);$('#bath').checked=true;refreshUI();OH.T=293;OH.meas=[];}
+  const v=MODEV[m];V.tgt.set(v[0],v[1],v[2]);V.dist=v[3];V.az=v[4];V.el=v[5];V.zoom=1;FPR.n=0;FO.n=0;build();resetCounts();}
+ if(id==='mat'){uiMode();FPR.n=0;if(P.mode==='ohm'){OH.meas=[];OH.T=293;build();}else{needMicro=true;resetCounts();}}
+ if(id==='D'||id==='ci'){needMicro=true;resetCounts();}
+ if(id==='T'||id==='E')FPR.n=0;
+ if(id==='Lw'||id==='dw'){OH.meas=[];fsUpdate();}
+ txt_();tblDraw();}
+const SUBS=s=>s.replace(/v_d/g,'v<sub>d</sub>').replace(/v_F/g,'v<sub>F</sub>');
+function txt_(){$('#expl').innerHTML=SUBS(L(...EXPL[P.mode]));$('#chT').textContent=L(...CHT[P.mode]);$('#pau').textContent=PAUSE?L('▶ Riprendi','▶ Resume'):L('⏸ Pausa','⏸ Pause');}
+function onLang(){txt_();tblDraw();if(V.ok&&builtLang!==LANG){builtLang=LANG;if(AMM){AMM.key='';VMM.key='';}}}
+function onTheme(){if(V.ok)build();}
+$('#pau').onclick=()=>{PAUSE=!PAUSE;txt_();};
+$('#rst').onclick=resetCounts;
+$('#rec').onclick=()=>{OH.meas.push([P.V,OH.I,OH.T]);if(OH.meas.length>10)OH.meas.shift();tblDraw();chartT=0;};
+$('#clr').onclick=()=>{OH.meas=[];tblDraw();chartT=0;};
+function iUnit(){return OH.fs<1?[1e3,'mA']:[1,'A'];}
+function tblDraw(){const t=$('#tbl');if(P.mode!=='ohm'){t.innerHTML='';return;}const u=iUnit();
+ let h='<tr><th>V (V)</th><th>I ('+u[1]+')</th><th>V/I (Ω)</th><th>T (K)</th></tr>';
+ for(const[v,i,T]of OH.meas){const r=v/i;h+='<tr><td>'+nf(v,1)+'</td><td>'+sig3(i*u[0])+'</td><td>'+(v>0?sig3(r):'–')+'</td><td>'+nf(T,0)+'</td></tr>';}
+ if(!OH.meas.length)h+='<tr><td colspan="4" style="text-align:left;font-weight:400;color:var(--mu)">'+L('Scegli una tensione e premi «Registra».','Choose a voltage and press “Record”.')+'</td></tr>';
+ t.innerHTML=h;}
+/* drag to turn, pinch or wheel to zoom */
+const pts_=new Map();let pinch=0,moved=0,last=null;cv.style.touchAction='none';
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts_.set(e.pointerId,[e.clientX,e.clientY]);moved=0;last=[e.clientX,e.clientY];if(pts_.size===2){const a=[...pts_.values()];pinch=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);}});
+cv.addEventListener('pointermove',e=>{if(!pts_.has(e.pointerId))return;pts_.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pts_.size===2){const a=[...pts_.values()],dd=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pinch)V.zoom=clamp(V.zoom*pinch/dd,.3,2.2);pinch=dd;moved=99;return;}
+ const dx=e.clientX-last[0],dy=e.clientY-last[1];moved+=Math.abs(dx)+Math.abs(dy);last=[e.clientX,e.clientY];if(moved>6){V.az-=dx*.007;V.el=clamp(V.el+dy*.005,.05,1.45);}});
+const up=e=>{if(!pts_.has(e.pointerId))return;pts_.delete(e.pointerId);if(pts_.size<2)pinch=0;};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{e.preventDefault();V.zoom=clamp(V.zoom*(e.deltaY>0?1.08:.93),.3,2.2);},{passive:false});
+/* ------------------------------------------------------------------ each frame ------------------------------------------------------------------ */
+function curCond(){const s=curStruct(),mo=P.mode,T=mo==='ohm'?OH.T:mo==='der'?293:P.T,E=mo==='ter'?0:mo==='ohm'?P.V/P.Lw:P.E;return condOf(s.m,T,s.ci,s.D,E);}
+let lastT=performance.now(),chartT=0;
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-lastT)/1000);lastT=now;clock+=dt;c=fit(cv);W=cv.W;H=cv.H;c.clearRect(0,0,W,H);
+ if(!V.ok){c.fillStyle=C.bg;c.fillRect(0,0,W,H);txt(c,L('Questa simulazione richiede WebGL.','This simulation needs WebGL.'),W/2,H/2,C.tx,14,'center');return;}
+ uT.value=clock;const m=P.mode,dpr=Math.min(window.devicePixelRatio||1,2);
+ if(gl.width!==Math.round(W*dpr)||gl.height!==Math.round(H*dpr)){R3.setPixelRatio(dpr);R3.setSize(W,H,false);if(composer){composer.setPixelRatio(dpr);composer.setSize(W,H);}cam.aspect=W/H;cam.updateProjectionMatrix();}
+ if(needMicro&&now-lastMicro>120)buildMicro();
+ const sdt=PAUSE?0:dt;simT+=sdt;
+ if(m==='ohm')stepOhm(sdt);
+ const K=curCond(),SP=simParams(K);
+ if(sdt>0&&EL&&MS)microAdvance(sdt,SP,onEv);
+ updateMicro(sdt,K,SP);if(m==='ohm')updateCircuit(dt,sdt);
+ const ce=Math.cos(V.el),D=V.dist*V.zoom*Math.max(1,(m==='ohm'?1.23:1.62)/(W/H)),tg=V.tgt;cam.position.set(tg.x+Math.sin(V.az)*ce*D,tg.y+Math.sin(V.el)*D,tg.z+Math.cos(V.az)*ce*D);cam.lookAt(tg);if(SKY)SKY.position.copy(cam.position);for(const f of SETA)f(clock);
+ {const nr=clamp(D*.012,.05,2),fr=D*3+1600;if(Math.abs(cam.near-nr)>nr*.05||Math.abs(cam.far-fr)>50){cam.near=nr;cam.far=fr;cam.updateProjectionMatrix();}}
+ if(composer&&bloom&&bloom.enabled)composer.render();else R3.render(scene,cam);
+ overlay(K,SP);readouts(K,SP);if(now-chartT>150){chartT=now;drawChart(K);}}
+/* ------------------------------------------------------------------ labels and drawings over the scene ------------------------------------------------------------------ */
+const PMX=new THREE.Matrix4(),_p=[0,0,0];let PE=null;
+/* from the crystal view to the screen */
+function prjSetup(){cam.updateMatrixWorld();MICRO.updateMatrixWorld(true);PMX.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse).multiply(MICRO.matrixWorld);PE=PMX.elements;}
+function prj(x,y,z){const e=PE,w=e[3]*x+e[7]*y+e[11]*z+e[15];if(w<=1e-6){_p[2]=0;return _p;}_p[0]=((e[0]*x+e[4]*y+e[8]*z+e[12])/w+1)*.5*W;_p[1]=(1-(e[1]*x+e[5]*y+e[9]*z+e[13])/w)*.5*H;_p[2]=1;return _p;}
+const toScr=(x,y,z)=>{pv.set(x,y,z).project(cam);return[(pv.x+1)/2*W,(1-pv.y)/2*H,pv.z<1];};
+function lab(p,s,col,sz){const q_=toScr(...p);if(!q_[2])return;c.save();c.shadowColor=LIGHT?'rgba(255,255,255,.95)':'rgba(0,0,0,.8)';c.shadowBlur=LIGHT?3:4;txt(c,s,q_[0],q_[1],col,sz||13,'center',1);c.restore();}
+function pillAt(x,y,s,col,sz){sz=sz||12;c.save();c.font='700 '+sz+'px '+FONT;const w=c.measureText(s).width+18,h=sz+11;c.fillStyle=C.panel;rr(c,x-w/2,y-h/2,w,h,h/2);c.fill();c.strokeStyle=fa(.18);c.lineWidth=1;c.stroke();txt(c,s,x,y+.5,col,sz,'center',1);c.restore();}
+function pill(p,s,col,sz){const q_=toScr(...p);if(q_[2])pillAt(q_[0],q_[1],s,col,sz);}
+/* text with one-letter subscripts: "v_d" */
+function stxt(s,x,y,col,size,al,bold,g){g=g||c;const parts=s.split(/_(\w)/),f=i=>(bold?'700 ':'')+(i%2?Math.round(size*.72):size)+'px '+FONT;let w=0;const ws=parts.map((p,i)=>{g.font=f(i);const m=g.measureText(p).width;w+=m;return m;});
+ let x0=al==='center'?x-w/2:al==='right'?x-w:x;g.fillStyle=col;g.textAlign='left';g.textBaseline='middle';parts.forEach((p,i)=>{g.font=f(i);g.fillText(p,x0,i%2?y+size*.3:y);x0+=ws[i];});return w;}
+function drawTrails(){if(!P.trl||TR.n<1)return;const k=TR.k,b=TR.buf,col=LIGHT?'29,95,214':'140,195,255';c.save();c.lineCap='round';c.lineWidth=1.5;
+ for(let j=0;j<TR.n;j++){c.beginPath();const s2=(TR.head-j+k)%k,s1=(TR.head-j+1+k)%k;
+  for(let i=0;i<EL.n;i++){const x1=j?b[(i*k+s1)*2]:EL.x[i],z1=j?b[(i*k+s1)*2+1]:EL.z[i],x2=b[(i*k+s2)*2],z2=b[(i*k+s2)*2+1];if(Math.abs(x2-x1)>HX||Math.abs(z2-z1)>HZ)continue;
+   let p=prj(x1,0,z1);if(!p[2])continue;const ax=p[0],ay=p[1];p=prj(x2,0,z2);if(!p[2])continue;c.moveTo(ax,ay);c.lineTo(p[0],p[1]);}
+  c.strokeStyle='rgba('+col+','+((1-j/TR.n)*(LIGHT?.5:.45)).toFixed(3)+')';c.stroke();}
+ c.restore();}
+function drawFollow(){if(!P.fol||!EL)return;const n=FO.n,N=720,ch=6;c.save();c.lineWidth=2.2;c.lineJoin='round';c.lineCap='round';
+ if(n>1){const per=Math.ceil(n/ch);for(let q=0;q<ch;q++){c.beginPath();let pen=false,px=0,pz=0;
+  for(let j=q*per;j<=Math.min(n-1,(q+1)*per);j++){const s=(FO.head-(n-1)+j+2*N)%N,x=FO.x[s],z=FO.z[s];if(pen&&(Math.abs(x-px)>HX||Math.abs(z-pz)>HZ))pen=false;
+   const p=prj(x,0,z);if(!p[2]){pen=false;continue;}if(pen)c.lineTo(p[0],p[1]);else{c.moveTo(p[0],p[1]);pen=true;}px=x;pz=z;}
+  const a=(.2+.75*(q+1)/ch).toFixed(2);c.strokeStyle=LIGHT?'rgba(176,110,0,'+a+')':'rgba(255,214,90,'+a+')';c.stroke();}}
+ const p=prj(EL.x[0],0,EL.z[0]);if(p[2]){c.strokeStyle=LIGHT?'#b06e00':'#ffd65a';c.lineWidth=1.5;c.beginPath();c.arc(p[0],p[1],10,0,7);c.stroke();}
+ c.restore();}
+function drawFlashes(){const cols=[C.or,C.pu,C.cy,C.pu];c.save();c.lineWidth=2;
+ for(let i=FL.length-1;i>=0;i--){const f=FL[i],a=(simT-f.t)/.45;if(a>=1||a<0){FL.splice(i,1);continue;}const p=prj(f.x,0,f.z);if(!p[2])continue;c.globalAlpha=(1-a)*.95;c.strokeStyle=cols[f.k];c.beginPath();c.arc(p[0],p[1],2+11*a,0,7);c.stroke();}
+ c.restore();}
+/* the velocities of all the electrons as points: a ring of radius v_F, shifted by the drift */
+function drawVel(SP,x0,y0,s){c.save();c.fillStyle=C.panel;rr(c,x0,y0,s,s+18,14);c.fill();c.strokeStyle=fa(.15);c.lineWidth=1;c.stroke();
+ txt(c,s<120?L('Velocità','Velocities'):L('Velocità degli elettroni','Velocities of the electrons'),x0+s/2,y0+13,C.mu,10.5,'center');
+ const cx=x0+s/2,cy=y0+18+s/2,R=s*.3,k=R/SP.vF;
+ c.strokeStyle=fa(.18);c.beginPath();c.moveTo(x0+8,cy);c.lineTo(x0+s-8,cy);c.moveTo(cx,cy-s/2+8);c.lineTo(cx,cy+s/2-8);c.stroke();
+ c.setLineDash([4,4]);c.strokeStyle=fa(.45);c.beginPath();c.arc(cx,cy,R,0,7);c.stroke();c.setLineDash([]);
+ c.fillStyle=LIGHT?'rgba(29,95,214,.55)':'rgba(140,195,255,.6)';for(let i=0;i<EL.n;i++){const vx=EL.vx[i]*k,vz=EL.vz[i]*k;if(Math.abs(vx)<s/2-4&&Math.abs(vz)<s/2-4)c.fillRect(cx+vx-1.1,cy+vz-1.1,2.2,2.2);}
+ const mx=cx+clamp(VDM,-1,1)*R,ex=cx+SP.rd*R;
+ if(SP.rd>.004){c.strokeStyle=C.gr;c.lineWidth=1.6;c.beginPath();c.arc(ex,cy,6.5,0,7);c.stroke();}
+ arrow(c,cx,cy,mx,cy,C.yl,2.2);c.fillStyle=C.yl;c.beginPath();c.arc(mx,cy,3.4,0,7);c.fill();
+ stxt('v_F',cx+R*.8,cy-R*.8-5,C.mu,11,'center');
+ c.restore();return[cx,cy,R];}
+function legend(items,x0,yb,sz){c.save();c.font=sz+'px '+FONT;let w=0;for(const it of items)w=Math.max(w,c.measureText(it[2]).width);w+=36;const lh=sz+6,h=items.length*lh+10,y0=yb-h;
+ c.fillStyle=C.panel;rr(c,x0,y0,w,h,12);c.fill();c.strokeStyle=fa(.15);c.lineWidth=1;c.stroke();
+ items.forEach((it,i)=>{const y=y0+5+lh/2+i*lh,x=x0+15;c.fillStyle=c.strokeStyle=it[1];if(it[0]==='dot'){c.beginPath();c.arc(x,y,4.3,0,7);c.fill();}else if(it[0]==='ring'){c.lineWidth=1.8;c.beginPath();c.arc(x,y,4.6,0,7);c.stroke();}else c.fillRect(x-7,y-1.6,14,3.2);txt(c,it[2],x0+28,y,C.tx,sz);});
+ c.restore();}
+function overlay(K,SP){if(!MICRO||!EL)return;const m=P.mode,M=MET[+P.mat],small=W<620||H<380;prjSetup();
+ drawTrails();drawFollow();drawFlashes();
+ /* the field, the current and the drift of the electrons */
+ if(K.E>0){let p=prj(-HX-3.6,3.5,-14);if(p[2])stxt('E',p[0]-14,p[1]-2,C.gr,small?14:16,'center',1);
+  /* in front of the slab, kept to the left of the velocity panel */
+  const za=HZ+4,x1=-HX+6,x2=HX-24;p=prj(x2,-2.2,za);const ax=p[0],ay=p[1],ok=p[2];p=prj(x1,-2.2,za);
+  if(ok&&p[2]&&m!=='ohm'){const bx=p[0],by=p[1],dc=LIGHT?'#1d5fd6':'#8fc3ff';arrow(c,ax,ay,bx,by,C.yl,2.6);txt(c,L('corrente I','current I'),(ax+bx)/2,(ay+by)/2-11,C.yl,12,'center',1);
+   p=prj(x1,-2.2,za+4.5);const cx=p[0],cy=p[1];p=prj(x2,-2.2,za+4.5);arrow(c,cx,cy,p[0],p[1],dc,2.6);txt(c,L('deriva degli elettroni','drift of the electrons'),(cx+p[0])/2,(cy+p[1])/2-11,dc,12,'center',1);}}
+ /* the counter at the cross-section */
+ if(P.cnt&&m!=='ohm'){const p=prj(0,3.2,-HZ-2.5);if(p[2]){const bal=CNT.r-CNT.l,s1=L('contatore · ','counter · ')+nf(Math.max(0,simT-CNT.t),0)+' s',s2='→ '+CNT.r+'    ← '+CNT.l+'    '+L('saldo ','balance ')+(bal>0?'+':'')+bal;
+  c.save();c.font='700 12px '+FONT;const cr=$('#cap').getBoundingClientRect(),sr=cv.getBoundingClientRect(),w=Math.max(c.measureText(s2).width,90)+22,x=p[0]-w/2,y=Math.max(p[1]-44,cr.bottom-sr.top+4);c.fillStyle=C.panel;rr(c,x,y,w,38,12);c.fill();c.strokeStyle=C.yl;c.lineWidth=1.2;c.stroke();
+  txt(c,s1,p[0],y+12,C.mu,10.5,'center');txt(c,s2,p[0],y+27,C.yl,12,'center',1);c.restore();}}
+ /* a scale bar: distances are true, only the ions are drawn too far apart */
+ if(m!=='ohm'){let p=prj(HX-10,2.3,-HZ-1.5);const ax=p[0],ay=p[1],ok=p[2];p=prj(HX,2.3,-HZ-1.5);if(ok&&p[2]){c.save();c.strokeStyle=C.tx;c.lineWidth=2;c.beginPath();c.moveTo(ax,ay+4);c.lineTo(ax,ay);c.lineTo(p[0],p[1]);c.lineTo(p[0],p[1]+4);c.stroke();c.restore();txt(c,'10 nm',(ax+p[0])/2,(ay+p[1])/2-11,C.tx,11,'center',1);}}
+ /* the legend */
+ const ecol=LIGHT?'#1d5fd6':'#8fc3ff',fs=small?10:11.5,it=[['dot',ecol,L('elettrone libero','free electron')],['dot',hex(M.col),L('ione '+M.ion,M.ion+' ion')]];
+ if(M.alloy)it.push(['dot',hex(NIC),L('atomo di nichel','nickel atom')]);else if(MS.imp.length)it.push(['dot',hex(IMPC),L('atomo estraneo (impurità)','foreign atom (impurity)')]);
+ if(MS.ng>1)it.push(['bar',C.cy,L('bordo di grano','grain boundary')]);
+ it.push(['ring',C.or,L('urto con uno ione che vibra','collision with a vibrating ion')]);
+ if(M.alloy)it.push(['ring',C.pu,L('urto con il disordine della lega','collision with the disorder of the alloy')]);else if(MS.imp.length)it.push(['ring',C.pu,L('urto con un\'impurità','collision with an impurity')]);
+ if(MS.ng>1)it.push(['ring',C.cy,L('respinto da un bordo di grano','thrown back by a grain boundary')]);
+ if(m!=='ohm')legend(it,12,H-12,fs);
+if(P.vsp&&m!=='ohm'){const s=small?96:clamp(Math.min(W,H)*.27,120,165);drawVel(SP,W-s-12,H-s-30,s);}
+ if(m==='ohm')overlayOhm(K);
+ ro('cap',m==='ohm'?L('Circuito non in scala · nella lente 1 s = 10 fs · trascina per ruotare','Circuit not to scale · in the lens 1 s = 10 fs · drag to turn')
+  :L('Rallentatore: 1 s = 10 fs · ioni non in scala · trascina per ruotare','Slow motion: 1 s = 10 fs · ions not to scale · drag to turn'));}
+function overlayOhm(K){const M=MET[+P.mat],u=iUnit();
+ lab([GX,WH+7.4,FZ],L('generatore','supply')+' · '+nf(P.V,1)+' V',C.mu,12);lab([GPX+2.2,WH+3.4,FZ],'+',C.rd,17);lab([GNX-2.4,WH+3.4,FZ],'−',C.bl,17);
+ lab([AMX,WH+MR+2,FZ],L('amperometro','ammeter'),C.mu,12);lab([0,WH+MR+2,VZ],L('voltmetro','voltmeter'),C.mu,12);
+ pill([AMX+MR+7,WH+2.4,FZ],'I = '+sig3(OH.I*u[0])+' '+u[1],C.cy,12);pill([MR+7.5,WH+2.4,VZ],'V = '+nf(P.V,1)+' V',C.yl,12);
+ lab([-15,WH+3.4,SPZ],L('filo di '+M.name[0],M.name[1]+' wire')+' · L = '+nf(P.Lw,1)+' m · d = '+nf(P.dw,2)+' mm',C.tx,12);
+ const hot=OH.T>650;pill([SPX+5,WH+3,SPZ],'T = '+nf(OH.T,0)+' K',hot?C.rd:OH.T>320?C.or:C.mu,12);
+ if(P.bath)lab([-SPX+4,WH-4.6,SPZ+3],L('bagno a 20 °C','bath at 20 °C'),LIGHT?'#2f6fa8':'#9fd8ff',11);
+ if(hot){const p=toScr(SPX-6,WH+6,SPZ);if(p[2])bubble(c,p[0]-80,p[1]-60,[L('Il filo è rovente!','The wire is red-hot!'),L('Un filo vero potrebbe fondere','A real wire might melt')],C.rd);}
+ const q=toScr(...MICRO.localToWorld(pv.set(0,-2.3,HZ+7)).toArray());if(q[2])pillAt(q[0],q[1]+4,L('nella lente: l\'interno del filo','in the lens: the inside of the wire'),C.yl,11);}
+/* ------------------------------------------------------------------ readouts and graphs ------------------------------------------------------------------ */
+function roH(id,h){const e=$('#'+id);if(e&&e.innerHTML!==h)e.innerHTML=h;}
+const rhoS=r=>r>0?sci(r,2)+' Ω·m':'0';
+function readouts(K,SP){const m=P.mode,M=K.M,set=(i,l,v)=>{roH('l'+i,l);ro('r'+i,v);},kms=nf(M.vF/1000,0)+' km/s',mob=nf(K.mu*1e4,K.mu*1e4<10?2:1)+' cm²/(V·s)';
+ if(m==='ter'){set(1,L('Velocità di Fermi v<sub>F</sub>','Fermi speed v<sub>F</sub>'),kms);set(2,L('Cammino libero medio λ','Mean free path λ'),si(K.lam,'m',1));
+  set(3,L('Tempo medio tra due urti τ','Mean time between collisions τ'),si(K.tau,'s',1));set(4,L('Urti di un elettrone in un secondo','Collisions of one electron per second'),sci(1/K.tau,1));
+  set(5,L('Elettroni liberi per m³','Free electrons per m³'),sci(M.n,2));set(6,L('Resistività ρ','Resistivity ρ'),rhoS(K.r.tot));
+  roH('hint',L('Tra un urto e l\'altro un elettrone va dritto: un reticolo perfetto e immobile non lo devierebbe affatto, perché l\'elettrone è anche un\'onda. Lo deviano le vibrazioni degli ioni, che crescono con la temperatura.','Between two collisions an electron goes straight: a perfect, motionless lattice would not deflect it at all, because the electron is also a wave. The vibrations of the ions deflect it, and they grow with temperature.'));}
+ else if(m==='der'){set(1,L('Campo elettrico E','Electric field E'),nf(K.E,1)+' V/m');set(2,L('Velocità di deriva v<sub>d</sub> = μE','Drift velocity v<sub>d</sub> = μE'),si(K.vd,'m/s',2));
+  set(3,L('Velocità di Fermi v<sub>F</sub>','Fermi speed v<sub>F</sub>'),kms);set(4,L('Mobilità μ = eτ/m','Mobility μ = eτ/m'),mob);
+  set(5,L('Tempo medio tra due urti τ','Mean time between collisions τ'),si(K.tau,'s',1));set(6,L('Densità di corrente J = n·e·v<sub>d</sub>','Current density J = n·e·v<sub>d</sub>'),nf(K.J*1e-6,K.J*1e-6<10?2:0)+' A/mm²');
+  roH('hint',(K.E>0?L('La deriva è '+sci(M.vF/Math.max(K.vd,1e-30),1)+' volte più lenta del moto caotico. ','The drift is '+sci(M.vF/Math.max(K.vd,1e-30),1)+' times slower than the random motion. '):'')+L('Gli elettroni derivano contro il campo; la corrente convenzionale ha il verso del campo.','The electrons drift against the field; the conventional current goes the way of the field.'));}
+ else if(m==='gra'){const al=!!M.alloy,pure=rhoPh(K.m,K.T);set(1,L('Resistività ρ = ρ<sub>T</sub> + ρ<sub>i</sub> + ρ<sub>g</sub>','Resistivity ρ = ρ<sub>T</sub> + ρ<sub>i</sub> + ρ<sub>g</sub>'),rhoS(K.r.tot));
+  set(2,L('… dovuta alle vibrazioni ρ<sub>T</sub>','… due to the vibrations ρ<sub>T</sub>'),rhoS(K.r.ph));
+  set(3,al?L('… dovuta al disordine della lega ρ<sub>i</sub>','… due to the disorder of the alloy ρ<sub>i</sub>'):L('… dovuta alle impurità ρ<sub>i</sub>','… due to the impurities ρ<sub>i</sub>'),rhoS(K.r.imp));
+  set(4,L('… dovuta ai bordi dei grani ρ<sub>g</sub>','… due to the grain boundaries ρ<sub>g</sub>'),rhoS(K.r.gb));
+  set(5,L('Cammino libero medio λ','Mean free path λ'),si(K.lam,'m',1));set(6,L('Mobilità μ','Mobility μ'),mob);
+  roH('hint',L('1/λ = 1/λ<sub>T</sub> + 1/λ<sub>i</sub> + 1/λ<sub>g</sub>: gli ostacoli si sommano. ','1/λ = 1/λ<sub>T</sub> + 1/λ<sub>i</sub> + 1/λ<sub>g</sub>: the obstacles add up. ')+(al?'':L('Con lo stesso campo la corrente è il '+nf(pure/K.r.tot*100,0)+'% di quella in un monocristallo puro alla stessa temperatura.','With the same field the current is '+nf(pure/K.r.tot*100,0)+'% of that in a pure single crystal at the same temperature.')));}
+ else{const u=iUnit();set(1,L('Tensione V (voltmetro)','Voltage V (voltmeter)'),nf(P.V,1)+' V');set(2,L('Corrente I (amperometro)','Current I (ammeter)'),sig3(OH.I*u[0])+' '+u[1]);
+  set(3,L('Resistenza R = V/I','Resistance R = V/I'),sig3(OH.R)+' Ω');set(4,L('Temperatura del filo','Temperature of the wire'),nf(OH.T,0)+' K ('+nf(OH.T-273.15,0)+' °C)');
+  set(5,L('Velocità di deriva v<sub>d</sub> = μ·V/L','Drift velocity v<sub>d</sub> = μ·V/L'),si(K.vd,'m/s',2));set(6,L('Elettroni attraverso una sezione ogni secondo, I/e','Electrons through a section each second, I/e'),sci(OH.I/QE,2));
+  roH('hint',P.bath?L('Nel bagno la temperatura non cambia: R = ρL/A resta la stessa e il grafico è una retta. Ogni elettrone che entra nel filo ne spinge fuori un altro dall\'altra parte.','In the bath the temperature does not change: R = ρL/A stays the same and the graph is a straight line. Every electron that enters the wire pushes another one out at the other end.')
+   :L('Senza bagno il filo si scalda con la potenza V·I: gli ioni vibrano di più, la mobilità cala e R cresce.','Without the bath the wire heats up with the power V·I: the ions vibrate more, the mobility drops and R grows.'));}}
+function drawChart(K){const k=fit(g1),w=g1.W,h=g1.H,m=P.mode;k.clearRect(0,0,w,h);
+ if(m==='ter'){/* the distances between collisions: an exponential, whose mean is λ */
+  const lam=K.lam*1e9,xm=4*lam,nb=16,bw=xm/nb,hb=new Array(nb).fill(0);let n=0,sm=0;for(let i=0;i<FPR.n;i++){const v=FPR.a[i];n++;sm+=v;if(v<xm)hb[v/bw|0]++;}
+  const th=[];for(let i=0;i<=60;i++){const x=xm*i/60;th.push([x,(Math.exp(-Math.max(0,x-bw/2)/lam)-Math.exp(-(x+bw/2)/lam))]);}
+  const ym=Math.max(.3,...hb.map(v=>v/Math.max(1,n)))*1.1,o=chart(k,0,0,w,h,{xmin:0,xmax:xm,ymin:0,ymax:ym,xl:'s (nm)',yl:L('frazione degli urti','fraction of collisions'),series:[]});
+  k.save();k.beginPath();k.rect(o.px,o.py,o.pw,o.ph);k.clip();k.fillStyle=LIGHT?'rgba(29,95,214,.35)':'rgba(140,195,255,.4)';
+  for(let i=0;i<nb;i++){const v=hb[i]/Math.max(1,n);k.fillRect(o.X(i*bw)+1,o.Y(v),o.X((i+1)*bw)-o.X(i*bw)-2,o.Y(0)-o.Y(v));}
+  k.strokeStyle=C.yl;k.lineWidth=2.2;k.beginPath();th.forEach((p,i)=>i?k.lineTo(o.X(p[0]),o.Y(p[1])):k.moveTo(o.X(p[0]),o.Y(p[1])));k.stroke();
+  if(n>20){const xmn=o.X(sm/n);k.strokeStyle=C.cy;k.setLineDash([5,4]);k.beginPath();k.moveTo(xmn,o.py);k.lineTo(xmn,o.py+o.ph);k.stroke();k.setLineDash([]);}k.restore();
+  txt(k,L('media misurata','measured mean')+(n>20?' '+nf(sm/n,0)+' nm':''),o.px+o.pw-4,o.py+10,C.cy,11,'right',1);txt(k,'λ = '+nf(lam,0)+' nm',o.px+o.pw-4,o.py+26,C.yl,11,'right',1);}
+ else if(m==='der'){/* drift velocity against field for the four metals at 20 °C: straight lines, with slope μ */
+  const mus=MET.map((_,i)=>condOf(i,293,0,Infinity,1).mu),ym=Math.max(...mus)*5e3*1.08,sel_=+P.mat;
+  const o=chart(k,0,0,w,h,{xmin:0,xmax:5,ymin:0,ymax:ym,xl:'E (V/m)',yl:'',series:mus.map((mu,i)=>({pts:[[0,0],[5,mu*5e3]],col:i===sel_?C.yl:fa(.3),w:i===sel_?3:1.5}))});
+  MET.forEach((M,i)=>{const y=o.Y(Math.min(ym*.97,mus[i]*5e3));txt(k,L(M.name[0],M.name[1]),o.px+o.pw-4,y-8,i===sel_?C.yl:C.mu,10.5,'right',i===sel_);});
+  k.fillStyle=C.yl;k.beginPath();k.arc(o.X(K.E),o.Y(K.vd*1e3),4.5,0,7);k.fill();stxt('v_d (mm/s)',8,9,C.tx,11,'left',true,k);}
+ else if(m==='gra'){/* resistivity against temperature, split into its three parts (Matthiessen) */
+  const s=curStruct(),pts=[];for(let T=0;T<=600;T+=10){const r=rhoParts(s.m,Math.max(T,1),s.ci,s.D);pts.push([T,r.gb*1e8,(r.gb+r.imp)*1e8,r.tot*1e8]);}
+  const ym=Math.max(...pts.map(p=>p[3]))*1.1,o=chart(k,0,0,w,h,{xmin:0,xmax:600,ymin:0,ymax:ym,xl:'T (K)',yl:'ρ (10⁻⁸ Ω·m)',series:[{pts:pts.map(p=>[p[0],p[3]]),col:C.tx,w:2}]});
+  k.save();k.beginPath();k.rect(o.px,o.py,o.pw,o.ph);k.clip();
+  const band=(lo,hi,col)=>{k.fillStyle=col;k.beginPath();pts.forEach((p,i)=>i?k.lineTo(o.X(p[0]),o.Y(hi(p))):k.moveTo(o.X(p[0]),o.Y(hi(p))));for(let i=pts.length-1;i>=0;i--)k.lineTo(o.X(pts[i][0]),o.Y(lo(pts[i])));k.closePath();k.fill();};
+  k.globalAlpha=LIGHT?.45:.5;band(p=>0,p=>p[1],C.cy);band(p=>p[1],p=>p[2],C.pu);band(p=>p[2],p=>p[3],C.or);k.globalAlpha=1;
+  const xT=o.X(K.T);k.strokeStyle=C.yl;k.setLineDash([5,4]);k.beginPath();k.moveTo(xT,o.py);k.lineTo(xT,o.py+o.ph);k.stroke();k.setLineDash([]);k.fillStyle=C.yl;k.beginPath();k.arc(xT,o.Y(K.r.tot*1e8),4.5,0,7);k.fill();k.restore();
+  let y=o.py+10;for(const[col,s_]of[[C.or,L('vibrazioni','vibrations')],[C.pu,MET[s.m].alloy?L('lega','alloy'):L('impurità','impurities')],[C.cy,L('bordi dei grani','grain boundaries')]]){k.fillStyle=col;k.fillRect(o.px+8,y-4,10,8);txt(k,s_,o.px+23,y,C.tx,10.5);y+=14;}}
+ else{/* the I–V characteristic: the recorded points, the line through the origin that fits them best, and where we are now */
+  const u=iUnit(),ym=OH.fs*u[0]*1.06,pts=OH.meas.filter(q=>q[0]>0).map(q=>[q[0],q[1]*u[0]]);let sv=0,si_=0,rmin=1e30,rmax=0,v0=1e9,r0=0;
+  for(const p of pts){sv+=p[0]*p[0];si_+=p[0]*p[1];const r=p[0]*u[0]/p[1];rmin=Math.min(rmin,r);rmax=Math.max(rmax,r);if(p[0]<v0){v0=p[0];r0=r;}}
+  const lin=pts.length>=2&&rmax/rmin<1.015,ser=[];
+  if(lin)ser.push({pts:[[0,0],[12.5,si_/sv*12.5]],col:C.cy,w:1.8});
+  ser.push({pts,col:C.yl,dots:true,r:3.6});
+  const o=chart(k,0,0,w,h,{xmin:0,xmax:12.5,ymin:0,ymax:ym,xl:'V (V)',yl:'I ('+u[1]+')',series:ser});
+  if(pts.length>=2&&!lin){k.save();k.beginPath();k.rect(o.px,o.py,o.pw,o.ph);k.clip();k.strokeStyle=C.cy;k.lineWidth=1.5;k.setLineDash([6,5]);k.beginPath();k.moveTo(o.X(0),o.Y(0));k.lineTo(o.X(12.5),o.Y(12.5/r0*u[0]));k.stroke();k.restore();
+   txt(k,L('se R restasse ','if R stayed ')+sig3(r0)+' Ω',o.px+8,o.py+10,C.cy,11,'left',1);}
+  k.strokeStyle=C.tx;k.lineWidth=1.6;k.beginPath();k.arc(o.X(P.V),o.Y(OH.I*u[0]),5.5,0,7);k.stroke();
+  if(lin)txt(k,L('retta: R = ','line: R = ')+sig3(u[0]*sv/si_)+' Ω',o.px+8,o.py+10,C.cy,11,'left',1);}}
+/* ------------------------------------------------------------------ start ------------------------------------------------------------------ */
+g1.style.height='230px';
+onParam('mode');requestAnimationFrame(frame);applyLang();
+</script>
+<script src="rotate.js"></script>
+</body></html>
