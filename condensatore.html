@@ -266,7 +266,8 @@ seg('mode');seg('sw');sel('mat');['conn','lines','chg','ele','sup','eqp','mol'].
 slider('V',v=>nf(v,0)+' V');slider('R',v=>nf(v,0)+' MΩ');slider('L',v=>nf(v,0)+' cm');slider('d',v=>nf(v,1)+' cm');slider('ins',v=>nf(v,0)+' %');
 slider('roll',v=>Math.max(1,Math.ceil(v/100-1e-6))+' / 6');
 const EPS0=8.854e-12,QE=1.602e-19,SLOW=25e-6,TAU_V=.45,TWIN=200; /* "Carica" runs in slow motion: 1 s on screen = 25 μs; the graph shows the last 200 μs */
-const MATS=[{k:2.1,col:0xf2f0ea,op:.7,rough:.35},{k:3.7,col:0xece1c6,op:.97,rough:.9},{k:5.6,col:0xcdeae4,op:.2,rough:.04},{k:80,col:0x8ec6ee,op:.32,rough:.03},{k:233,col:0xddd5c4,op:.97,rough:.55}];
+/* every slab is drawn see-through (even paper and the titanate, which are opaque in reality), so that the molecules inside stay visible */
+const MATS=[{k:2.1,col:0xf2f0ea,op:.26,rough:.35},{k:3.7,col:0xece1c6,op:.3,rough:.9},{k:5.6,col:0xcdeae4,op:.15,rough:.04},{k:80,col:0x8ec6ee,op:.2,rough:.03},{k:233,col:0xddd5c4,op:.26,rough:.55}];
 const MATN=[['Teflon','Teflon'],['carta','paper'],['vetro','glass'],['acqua pura','pure water'],['titanato di stronzio','strontium titanate']];
 const EXPL={car:['Due lastre di metallo separate dall\'aria: è un condensatore. Metti il deviatore su «Carica»: il generatore toglie elettroni all\'armatura di sinistra e li accumula su quella di destra. Le cariche non possono attraversare l\'aria: restano sulle armature, una positiva e una negativa, e tra le due nasce un campo elettrico. La corrente si ferma quando la tensione del condensatore uguaglia quella del generatore.',
   'Two metal plates separated by air: that is a capacitor. Put the switch on “Charge”: the supply takes electrons away from the left plate and piles them up on the right one. The charges cannot cross the air: they stay on the plates, one positive and one negative, and an electric field appears between them. The current stops when the capacitor\'s voltage equals the supply\'s.'],
@@ -443,7 +444,8 @@ const PLATE_T=.4;
 /* the two plates float in the air, each one held only by its wire */
 function platesMesh(){const g=new THREE.Group(),L=GEO.L,d=GEO.d,yc=GEO.yc;
  /* see-through aluminium: the charges on the inner faces and the field between the plates stay visible from every side */
- const al=new THREE.MeshPhysicalMaterial({color:0xd7dade,metalness:.75,roughness:.32,envMap:ENV,envMapIntensity:.85,clearcoat:.4,transparent:true,opacity:.5,depthWrite:false,side:THREE.DoubleSide});
+ const die=P.mode==='die',al=new THREE.MeshPhysicalMaterial({color:0xd7dade,metalness:.75,roughness:.32,envMap:ENV,envMapIntensity:.85,clearcoat:.4,transparent:true,opacity:die?.36:.5,depthWrite:false,side:die?THREE.FrontSide:THREE.DoubleSide});
+ /* with the dielectric the plates get lighter still (a single face, less opaque): the molecules behind them must show through */
  for(const s of[-1,1]){const p=new THREE.Mesh(new THREE.BoxGeometry(PLATE_T,L,L),al);p.position.set(s*(d/2+PLATE_T/2),yc,0);p.renderOrder=5;g.add(p);
   const ed=new THREE.LineSegments(new THREE.EdgesGeometry(p.geometry),new THREE.LineBasicMaterial({color:LIGHT?0x8d88b8:0xe8ecf0,transparent:true,opacity:.75}));ed.position.copy(p.position);ed.renderOrder=5;g.add(ed);}
  return g;}
@@ -497,7 +499,7 @@ const qUnit=()=>P.mode==='die'?4e-12*Math.max(1,MATS[+P.mat].k/5.6):2e-12;
 const mtx=new THREE.Matrix4(),qt=new THREE.Quaternion(),yax=new THREE.Vector3(0,1,0),xax=new THREE.Vector3(1,0,0),one=new THREE.Vector3(1,1,1),pv=new THREE.Vector3();
 function placeCharges(){if(!qPos)return;const L=GEO.L,h=L/2,d=GEO.d,yc=GEO.yc,Vc=S.Q/capC(),k=P.mode==='die'?MATS[+P.mat].k:1,zs=P.mode==='die'?h-P.ins/100*L:1e9;
  /* σ = ε0 V/d where there is air, κ times more where the slab is; the dots are spread with a Halton sequence: the i-th dot shows up when the density needs it */
- const n0=Math.abs(EPS0*Vc/(d/100))*L*L*1e-4/qUnit(),nd=n0*k,nb=nd*(1-1/k),sg=Math.sign(Vc)||1,of=Math.min(.36,d*.12),ob=Math.min(1.05,d*.33),sc=Math.min(1,d/2.4);
+ const n0=Math.abs(EPS0*Vc/(d/100))*L*L*1e-4/qUnit(),nd=n0*k,nb=nd*(1-1/k),sg=Math.sign(Vc)||1,of=Math.min(.36,d*.12),ob=Math.min(1.05,d*.33),sc=Math.min(1,d/2.4)*(P.mode==='die'&&P.mol?.7:1);/* smaller dots when the molecules are shown, so that these stand out */
  let a=0,b=0;const pos=sg>0?qPos:qNeg,neg=sg>0?qNeg:qPos;one.set(sc,sc,sc);qt.identity();
  const top=Math.min(HAL.length,Math.ceil(Math.max(n0,nd)));
  for(let i=0;i<top&&a<1800;i++){const p=HAL[i],z=-h+(.03+.94*p[0])*L,y=yc-h+(.03+.94*p[1])*L,inD=z>zs;if(i>=(inD?nd:n0))continue;
@@ -524,22 +526,31 @@ function eqpMeshes(){eqp=[];const L=GEO.L,d=GEO.d;for(let k=1;k<6;k++){const col
  const e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),new THREE.LineBasicMaterial({color:col,transparent:true,opacity:.55}));m.add(e);m.userData.k=k;root.add(m);eqp.push(m);}}
 /* the dielectric slab and its molecules: little dipoles, red (+) and blue (−) at the two ends */
 let slab=null,mols=null,molD=[];
-function dipoleGeo(){const g=new THREE.SphereGeometry(.26,12,10);g.scale(1,2.2,1);const p=g.attributes.position,col=[];for(let i=0;i<p.count;i++){const up=p.getY(i)>0;col.push(up?.95:.35,up?.38:.6,up?.3:.95);}g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));return g;}
-function slabMeshes(){const M=MATS[+P.mat],L=GEO.L,d=GEO.d,dk=M.op<.5;
- slab=new THREE.Mesh(new THREE.BoxGeometry(d*.96,L,L),new THREE.MeshPhysicalMaterial({color:M.col,roughness:M.rough,clearcoat:dk?1:.2,envMap:ENV,envMapIntensity:dk?.9:.3,transparent:true,opacity:M.op,depthWrite:!dk}));slab.renderOrder=2;slab.userData.glass=dk?1:0;root.add(slab);
- const ed=new THREE.LineSegments(new THREE.EdgesGeometry(slab.geometry),new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.35}));slab.add(ed);
- const sp=Math.max(2.6,Math.cbrt(d*L*L/260)),nx=Math.max(1,Math.round(d*.96/sp)),ny=Math.round(L/sp),nz=ny;molD=[];slab.userData.ms=Math.min(1,d*.96/nx/1.4);
- for(let i=0;i<nx;i++)for(let j=0;j<ny;j++)for(let k=0;k<nz;k++){const v=new THREE.Vector3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize();
-  molD.push({x:(i+.5)/nx-.5,y:(j+.5)/ny-.5,z:(k+.5)/nz-.5,v,ph:Math.random()*6.3,a:0});}
- mols=new THREE.InstancedMesh(dipoleGeo(),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.45}),molD.length);mols.userData.ns=1;mols.frustumCulled=false;root.add(mols);}
-const dv=new THREE.Vector3();
-function placeSlab(dt){if(!slab)return;const L=GEO.L,d=GEO.d,f=P.ins/100,zc=L*(1-f);slab.position.set(0,GEO.yc,zc);
- const k=MATS[+P.mat].k,E=Math.abs(S.Q/capC())/(d/100),sg=Math.sign(S.Q)||1,pol=(1-1/k)*Math.tanh(E/260),ms=slab.userData.ms;mols.visible=P.mol;if(!P.mol)return;
- for(let i=0;i<molD.length;i++){const m=molD[i],x=m.x*d*.96,y=GEO.yc+m.y*L,z=zc+m.z*L,inside=z<L/2;
-  /* only the molecules between the plates feel the field: they turn towards it, a little shaken by the thermal agitation */
-  m.a+=((inside?pol:0)-m.a)*Math.min(1,dt*4);m.ph+=dt*(1.5+i%5*.3);
-  dv.copy(m.v).multiplyScalar(1-m.a).addScaledVector(xax,sg*m.a*1.25);dv.x+=.12*Math.sin(m.ph);dv.y+=.12*Math.cos(m.ph*1.3);dv.normalize();
-  qt.setFromUnitVectors(yax,dv);pv.set(x,y,z);mtx.compose(pv,qt,one.set(ms,ms,ms));mols.setMatrixAt(i,mtx);}
+/* an ellipsoid one unit long: the upper half red (+), the lower half blue (−), with a sharp border between them */
+function dipoleGeo(){const hs=[[0,[.97,.3,.24]],[Math.PI/2,[.26,.55,1]]].map(([t0,c])=>{const h=new THREE.SphereGeometry(.5,20,8,0,Math.PI*2,t0,Math.PI/2).toNonIndexed(),n=h.attributes.position.count,col=new Float32Array(n*3);for(let i=0;i<n;i++)col.set(c,i*3);h.setAttribute('color',new THREE.BufferAttribute(col,3));return h;});
+ const g=new THREE.BufferGeometry();for(const a of['position','normal','color']){const A=hs[0].attributes[a].array,B=hs[1].attributes[a].array,M=new Float32Array(A.length+B.length);M.set(A);M.set(B,A.length);g.setAttribute(a,new THREE.BufferAttribute(M,3));}
+ g.scale(.36,1,.36);return g;}
+function slabMeshes(){const M=MATS[+P.mat],L=GEO.L,d=GEO.d,sh=M.rough<.1;
+ slab=new THREE.Mesh(new THREE.BoxGeometry(d*.96,L,L),new THREE.MeshPhysicalMaterial({color:M.col,roughness:M.rough,clearcoat:sh?1:.15,envMap:ENV,envMapIntensity:sh?.9:.35,transparent:true,opacity:M.op,depthWrite:false}));slab.renderOrder=2;slab.userData.glass=1;root.add(slab);
+ const ed=new THREE.LineSegments(new THREE.EdgesGeometry(slab.geometry),new THREE.LineBasicMaterial({color:LIGHT?0x8d88b8:0xffffff,transparent:true,opacity:LIGHT?.7:.45}));slab.add(ed);
+ /* the molecules fill the middle of the slab, between the two layers of bound charge: a few big ones, so that their turning is seen */
+ const sc=Math.min(1,d/2.4),room=Math.max(0,d-2*(Math.min(1.05,d*.33)+.23*sc+.15)),nx=Math.max(1,Math.round(room/3.4)),
+  len=Math.min(2.4,Math.max(d*.42,room/nx-.25)),sp=Math.max(2.5,len*1.2),ny=Math.max(2,Math.round(L/sp)),nz=ny;molD=[];slab.userData.ms=len;
+ for(let i=0;i<nx;i++)for(let j=0;j<ny;j++)for(let k=0;k<nz;k++){const rnd=()=>new THREE.Vector3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize();
+  molD.push({x:nx>1?((i+.5)/nx-.5)*room:0,y:(j+.5)/ny-.5,z:(k+.5)/nz-.5,q0:new THREE.Quaternion().setFromUnitVectors(yax,rnd()),w:rnd(),s:.25+Math.random()*.3,r:1.3+Math.random()*1.5,a:0});}
+ const mm=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.4,emissive:LIGHT?0x262626:0x595959});
+ /* the emissive part takes the colour of each half, so that the dipoles stay bright red and blue also on their shaded side */
+ mm.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('vec3 totalEmissiveRadiance = emissive;','vec3 totalEmissiveRadiance = emissive * vColor;');};
+ mols=new THREE.InstancedMesh(dipoleGeo(),mm,molD.length);mols.userData.ns=1;mols.frustumCulled=false;root.add(mols);}
+const qAl=new THREE.Quaternion(),qTb=new THREE.Quaternion();
+function placeSlab(dt){if(!slab)return;const L=GEO.L,f=P.ins/100,zc=L*(1-f);slab.position.set(0,GEO.yc,zc);
+ /* the molecules line up in proportion to the polarization P = ε0(κ−1)E: with a large κ it stays large even when the field inside is small (supply disconnected) */
+ const k=MATS[+P.mat].k,E=Math.abs(S.Q/capC())/(GEO.d/100),sg=Math.sign(S.Q)||1,pol=.92*Math.tanh((k-1)*E/600),ms=slab.userData.ms;mols.visible=P.mol;if(!P.mol)return;
+ qAl.setFromUnitVectors(yax,pv.set(sg,0,0));/* lined up: the + end towards the − plate, along the field */
+ for(let i=0;i<molD.length;i++){const m=molD[i],y=GEO.yc+m.y*L,z=zc+m.z*L,w=Math.min(1,Math.max(0,(L/2-z)/2+.5));
+  /* the thermal agitation keeps every molecule tumbling slowly; between the plates the field turns it, each at its own pace */
+  m.q0.premultiply(qTb.setFromAxisAngle(m.w,m.s*dt)).normalize();m.a+=(w*pol-m.a)*Math.min(1,dt*m.r);
+  qt.copy(m.q0).slerp(qAl,m.a);pv.set(m.x,y,z);mtx.compose(pv,qt,one.set(ms,ms,ms));mols.setMatrixAt(i,mtx);}
  mols.instanceMatrix.needsUpdate=true;}
 /* the probe: tap the scene to move it, it shows the field there */
 let probe=[0,0,0],probeM=null,probeArrow=null;
@@ -656,7 +667,7 @@ function buildPlates(){if(P.mode==='rot'||!V.ok)return;geoSync();lastPlates=perf
  if(FLN.grp){FLN.grp.parent&&FLN.grp.parent.remove(FLN.grp);}FLN={key:'',paths:[],meshes:[],grp:null};
  probe=[clamp(probe[0],-30,30),yc,clamp(probe[2],-30,30)];shadows(PLG);}
 /* ------------------------------------------------------------------ controls ------------------------------------------------------------------ */
-const MODEV={car:[1,15,3,104,.4,.36],cap:[0,22,0,64,.5,.26],die:[0,22,6,72,.72,.3],rot:[0,8,0,75,.6,.42]};
+const MODEV={car:[1,15,3,104,.4,.36],cap:[0,22,0,64,.5,.26],die:[0,21,7,54,.5,.32],rot:[0,8,0,75,.6,.42]};
 const show=(id,on)=>$(id).classList.toggle('hidden',!on);
 function uiMode(){const m=P.mode;show('#g_circ',m!=='rot');show('#g_sw',m==='car');show('#g_conn',m==='cap'||m==='die');show('#g_R',m==='car');show('#g_pl',m==='cap'||m==='die');show('#g_die',m==='die');show('#g_rot',m==='rot');
  show('#g_show',m!=='rot');show('#c_ele',m!=='rot');show('#c_sup',m==='cap'||m==='die');show('#c_eqp',m==='cap'||m==='die');show('#c_mol',m==='die');show('#g_ch',m==='car');}
